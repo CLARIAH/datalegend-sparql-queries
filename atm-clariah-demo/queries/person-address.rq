@@ -1,0 +1,15 @@
+#+ summary: person-address
+#+ description: person-address
+#+ endpoint: https://api.druid.datalegend.net/datasets/ATM-DEMO/ATM-CLARIAH-DEMO/sparql
+#+ tags:
+#+   - druid:ATM-DEMO
+# druid-url: https://druid.datalegend.net/ATM-DEMO/-/queries/person-address/2
+# druid-dataset: ATM-DEMO/ATM-CLARIAH-DEMO
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+
+SELECT * WHERE {
+?s <http://rdfs.co/juso/address> ?o
+}

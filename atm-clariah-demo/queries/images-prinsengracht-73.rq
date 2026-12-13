@@ -1,0 +1,27 @@
+#+ summary: images-prinsengracht-73
+#+ description: A query for links to images of Prinsengracht 71, including Prinsengracht 73
+#+ endpoint: https://api.druid.datalegend.net/datasets/ATM-DEMO/ATM-CLARIAH-DEMO/sparql
+#+ tags:
+#+   - druid:ATM-DEMO
+# druid-url: https://druid.datalegend.net/ATM-DEMO/-/queries/images-prinsengracht-73/2
+# druid-dataset: ATM-DEMO/ATM-CLARIAH-DEMO
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX dct: <http://purl.org/dc/terms/>
+
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX juso: <http://rdfs.co/juso/>
+PREFIX loa: <http://www.loa-cnr.it/ontologies/DUL.owl#>
+PREFIX sem: <http://semanticweb.cs.vu.nl/2009/11/sem/>
+
+SELECT * WHERE {
+  ?image dct:spatial ?lp .
+  ?lp loa:hasPart ?lpYear .
+  ?lpYear sem:hasTime "1909"^^<http://www.w3.org/2001/XMLSchema#gYear> .
+  ?lpYear juso:Address ?address .
+  FILTER(regex(?address, "^Prins Hendrikkade 71", "i"))
+} LIMIT 1000

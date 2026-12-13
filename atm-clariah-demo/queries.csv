@@ -1,0 +1,15 @@
+file,druid_url,title,versions,created,updated,result_rows,visualisation,description
+queries/albert-is-drunk.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/albert-is-drunk/2,albert-is-drunk,2,2020-05-31,2022-09-25,1,gchart,This query allows you to look for a beginning of a word or sentence. Replace 'Albert' with anything
+queries/atm-dialect-occurrence.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/atm-dialect-occurrence/1,atm-dialect-occurrence,1,2020-05-31,2026-10-25,6,gchart,
+queries/dialect-audio-sample.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/dialect-audio-sample/1,dialect-audio-sample,1,2020-05-20,2022-09-25,7,table,
+queries/dialect-structure-query.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/dialect-structure-query/2,dialect-structure-query,2,2020-05-31,2022-09-25,5,table,A query to see most features in the dialect data
+queries/elite-density-per-district-1884-3d.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/elite-density-per-district-1884-3d/2,elite-density-per-district-1884-3d,2,2020-06-01,2022-09-25,50,geo3d,3d version of elite density
+queries/elitedensity-per-district-1884.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/elitedensity-per-district-1884/9,elitedensity-per-district-1884,9,2020-05-20,2022-09-25,,geo,
+queries/hiscam4hisco-code.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/hiscam4hisco-code/2,hiscam4hisco-code,2,2020-05-20,2022-09-25,10,table,
+queries/hisgis-locatiepunt-voor-saa-beeldbank.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/hisgis-locatiepunt-voor-saa-beeldbank/1,hisgis-locatiepunt-voor-saa-beeldbank,1,2020-05-20,2022-09-25,1,table,
+queries/images-prinsengracht-73.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/images-prinsengracht-73/2,images-prinsengracht-73,2,2020-05-28,2022-09-25,67,table,"A query for links to images of Prinsengracht 71, including Prinsengracht 73"
+queries/lexical-entry.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/lexical-entry/1,lexical-entry,1,2020-05-20,2022-09-25,10,table,
+queries/person-address.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/person-address/2,person-address,2,2020-05-20,2022-09-25,1701,table,
+queries/person-hiscam.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/person-hiscam/2,person-hiscam,2,2020-05-20,2022-09-25,498,table,
+queries/retrieve-district-adamlink-buurt.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/retrieve-district-adamlink-buurt/1,retrieve-district-adamlink-buurt,1,2020-05-20,2022-09-25,9,table,
+queries/retrieve-info-on-hisgis-location-point.rq,https://druid.datalegend.net/ATM-DEMO/-/queries/retrieve-info-on-hisgis-location-point/1,retrieve-info-on-hisgis-location-point,1,2020-05-20,2022-09-25,10,table,

@@ -1,0 +1,29 @@
+#+ summary: atm-dialect-occurrence
+#+ description: atm-dialect-occurrence
+#+ endpoint: https://api.druid.datalegend.net/datasets/ATM-DEMO/ATM-CLARIAH-DEMO/sparql
+#+ tags:
+#+   - druid:ATM-DEMO
+# druid-url: https://druid.datalegend.net/ATM-DEMO/-/queries/atm-dialect-occurrence/1
+# druid-dataset: ATM-DEMO/ATM-CLARIAH-DEMO
+# druid-version: 1
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2026-10-25T09:39:27.982Z
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX lemon: <http://lemon-model.net/lemon#>
+
+SELECT ?dialect (COUNT(?dialect) as ?n) WHERE {
+  ?entryURI lemon:sense/lemon:context/lemon:usage ?dialect .
+  #?entryURI rdf:type lemon:LexicalEntry .
+  #?entryURI lemon:canonicalform/lemon:writtenRep ?prefWriting .
+  #?entryURI lemon:otherForm/lemon:writtenRep ?otherWriting . 
+  #?entryURI lemon:sense/lemon:reference ?meaning .
+  #?entryURI lemon:sense/lemon:context/prov:wasDerivedFrom ?source .
+  #?entryURI lemon:sense/lemon:context/prov:wasDerivedFrom/dc:title ?sourceTitle .
+} 
+GROUP BY ?dialect
+ORDER BY DESC(?n)
+LIMIT 6

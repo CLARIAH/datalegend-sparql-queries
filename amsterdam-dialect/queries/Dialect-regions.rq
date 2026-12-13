@@ -1,0 +1,22 @@
+#+ summary: Dialect-regions
+#+ description: V2: Retrieves dialect regions, plots them on a map, with an on-click label of the dialect V3: Adds a ink to an image of the map used to create this data. Note that, although lost in the original data, we can link the source back in, in the query.
+#+ endpoint: https://api.druid.datalegend.net/datasets/rlzijdeman/AmsterdamDialect/sparql
+#+ tags:
+#+   - druid:rlzijdeman
+# druid-url: https://druid.datalegend.net/rlzijdeman/-/queries/Dialect-regions/4
+# druid-dataset: rlzijdeman/AmsterdamDialect
+# druid-version: 4
+# druid-access: public
+# druid-visualisation: geo
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT * WHERE {
+  ?dialect rdf:type <http://purl.org/linguistics/gold/Dialect> .
+  ?dialect geo:hasGeometry/geo:asWKT ?dialectRegion .
+  ?dialect rdfs:label ?label .
+    BIND('''
+<p>Dialect: <b>{{label}}</b></p>
+<p>Bron: <a href="http://3.bp.blogspot.com/_DEkEzLdW3VE/S4RE-SQnztI/AAAAAAAAAWM/RpjuOxIx3Fs/s320/img3644.jpg">Boekwinkeltje Tureluur</a></p>'''^^rdf:HTML as ?dialectRegionLabel)
+} LIMIT 100

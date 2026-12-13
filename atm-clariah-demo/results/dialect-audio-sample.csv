@@ -1,0 +1,8 @@
+pred,obj
+http://purl.org/ontology/bibo/URI,http://dss11.meertens.knaw.nl/audio/soundbites/download.php?p=001-099/0021_cd1/cd1_03_amsterdam.mp3
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,http://purl.org/ontology/mo/Recording
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,sem:Event
+http://www.w3.org/2004/02/skos/core#broader,https://iisg.amsterdam/resource/atm/lexdata/6830
+http://www.w3.org/2004/02/skos/core#note,overlapt met eerste deel opname 2
+sem:hasPlace,http://www.gemeentegeschiedenis.nl/gemeentenaam/Amsterdam
+sem:hasTimeStamp,1954

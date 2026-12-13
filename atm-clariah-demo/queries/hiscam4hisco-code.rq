@@ -1,0 +1,17 @@
+#+ summary: hiscam4hisco-code
+#+ description: hiscam4hisco-code
+#+ endpoint: https://api.druid.datalegend.net/datasets/ATM-DEMO/ATM-CLARIAH-DEMO/sparql
+#+ tags:
+#+   - druid:ATM-DEMO
+# druid-url: https://druid.datalegend.net/ATM-DEMO/-/queries/hiscam4hisco-code/2
+# druid-dataset: ATM-DEMO/ATM-CLARIAH-DEMO
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT * WHERE {
+  ?s <https://iisg.amsterdam/resource/hiscam/hisco> ?o .
+  ?s <https://iisg.amsterdam/resource/hiscam/u1> ?hiscam . #u1 is a hisco specific
+} LIMIT 10

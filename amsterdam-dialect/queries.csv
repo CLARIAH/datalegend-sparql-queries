@@ -1,0 +1,2 @@
+file,druid_url,title,versions,created,updated,result_rows,visualisation,description
+queries/Dialect-regions.rq,https://druid.datalegend.net/rlzijdeman/-/queries/Dialect-regions/4,Dialect-regions,4,2019-09-26,2022-09-25,18,geo,"V2: Retrieves dialect regions, plots them on a map, with an on-click label of the dialect  V3: Adds a ink to an image of the map used to create this data. Note that, although lost in the original data, we can link the source back in, in the query."

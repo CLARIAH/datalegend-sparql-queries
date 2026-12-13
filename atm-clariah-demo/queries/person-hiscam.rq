@@ -1,0 +1,35 @@
+#+ summary: person-hiscam
+#+ description: person-hiscam
+#+ endpoint: https://api.druid.datalegend.net/datasets/ATM-DEMO/ATM-CLARIAH-DEMO/sparql
+#+ tags:
+#+   - druid:ATM-DEMO
+# druid-url: https://druid.datalegend.net/ATM-DEMO/-/queries/person-hiscam/2
+# druid-dataset: ATM-DEMO/ATM-CLARIAH-DEMO
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+#+ summary: GIS visualisation of hiscam-values in sample of electoral rolls - Amsterdam - 1854.
+#+ tags:
+#+      - Amsterdam
+#+      - GIS
+#+      - Boudien de Vries
+#+ endpoint: https://api.druid.datalegend.net/datasets/datalegend/AmsterdamTimeMachine/services/endpoint/sparql
+
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX hgatm: <https://hisgis.nl/resource/atm/>
+PREFIX sem: <http://semanticweb.cs.vu.nl/2009/11/sem/>
+PREFIX dul: <http://www.loa-cnr.it/ontologies/DUL.owl#>
+PREFIX w1850: <https://hisgis.nl/resource/atm/wijk1850/>
+PREFIX juso: <http://rdfs.co/juso/>
+
+SELECT * WHERE {
+  ?person <http://purl.org/linked-data/sdmx/2009/dimension#refPeriod> "1854" .
+  ?person <http://purl.org/linked-data/sdmx/2009/dimension#occupation> ?occup .
+  ?hiscam <https://iisg.amsterdam/resource/hiscam/hisco> ?occup .
+  ?hiscam <https://iisg.amsterdam/resource/hiscam/u1> ?hiscam_value .
+} 
+LIMIT 1000

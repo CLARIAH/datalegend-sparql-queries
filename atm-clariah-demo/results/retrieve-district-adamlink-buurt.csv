@@ -1,0 +1,10 @@
+pred,obj
+http://semanticweb.cs.vu.nl/2009/11/sem/hasEarliestBeginTimeStamp,1909
+http://semanticweb.cs.vu.nl/2009/11/sem/hasEarliestEndTimeStamp,1921
+http://semanticweb.cs.vu.nl/2009/11/sem/hasLatestBeginTimeStamp,1909
+http://semanticweb.cs.vu.nl/2009/11/sem/hasLatestEndTimeStamp,1921
+http://www.opengis.net/ont/geosparql#hasGeometry,"Polygon ((4.8923162823592 52.369088540456, 4.8930844206179 52.372185182055, 4.8933891058695 52.372641899591, 4.8940552398046 52.3725113078, 4.894081197814 52.372444276611, 4.8958386350394 52.371874584589, 4.8954671964394 52.371576417262, 4.895032477469 52.371186845396, 4.8947695834579 52.370834524379, 4.8942560765591 52.36925642622, 4.8931481247048 52.369151994494, 4.8923162823592 52.369088540456))"
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,http://rdf.histograph.io/district
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,http://www.w3.org/2004/02/skos/core#Concept
+http://www.w3.org/2000/01/rdf-schema#label,A
+http://www.w3.org/2004/02/skos/core#prefLabel,A
