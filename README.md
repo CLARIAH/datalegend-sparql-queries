@@ -20,7 +20,7 @@ One folder per dataset:
 | Folder | Dataset on Druid | Queries |
 |---|---|---:|
 | [`amsterdam-dialect/`](amsterdam-dialect/) | rlzijdeman/AmsterdamDialect | 1 |
-| [`atm-clariah-demo/`](atm-clariah-demo/) | ATM-DEMO/ATM-CLARIAH-DEMO | 14 |
+| [`atm-clariah-demo/`](atm-clariah-demo/) | ATM-DEMO/ATM-CLARIAH-DEMO | 11 |
 
 Each folder holds:
 
