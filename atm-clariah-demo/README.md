@@ -50,7 +50,8 @@ SPARQL standard does not.
 ## Data
 
 The Amsterdam Time Machine demonstration data (1,837,001 statements in 82
-graphs) is archived on DataverseNL (see the deposit's README for its sources).
+graphs) is archived on DataverseNL as doi:10.34894/EEC9JQ
+(https://doi.org/10.34894/EEC9JQ); its README lists the sources.
 The dialect areas these queries refer to
 (`https://iisg.amsterdam/taalkaart/dialect/N`) are defined in a separate
-dataset; see [`../amsterdam-dialect/`](../amsterdam-dialect/).
+dataset, doi:10.34894/5YIMWJ; see [`../amsterdam-dialect/`](../amsterdam-dialect/).

@@ -16,6 +16,7 @@ was taken from.
 
 ## Data
 
-The dialect areas (152 statements) are archived on DataverseNL. Their IRIs,
+The dialect areas (152 statements) are archived on DataverseNL as
+doi:10.34894/5YIMWJ (https://doi.org/10.34894/5YIMWJ). Their IRIs,
 `https://iisg.amsterdam/taalkaart/dialect/N`, are used by the Amsterdam Time
-Machine demonstration data; see [`../atm-clariah-demo/`](../atm-clariah-demo/).
+Machine demonstration data (doi:10.34894/EEC9JQ); see [`../atm-clariah-demo/`](../atm-clariah-demo/).
