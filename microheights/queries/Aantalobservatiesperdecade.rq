@@ -1,0 +1,23 @@
+#+ summary: Aantalobservatiesperdecade
+#+ description: Aantalobservatiesperdecade
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:GordijnF
+# druid-url: https://druid.datalegend.net/GordijnF/-/queries/Aantalobservatiesperdecade/2
+# druid-dataset: dataLegend/microHeights
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2026-01-14T11:34:27.983Z
+# druid-story: GordijnF/Opdracht2Datamanagement
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?bdec (COUNT(?ht) AS ?ht_n)
+WHERE {
+  ?s microdim:bdec ?bdec .
+  ?s microdim:ht_cm ?ht .
+  ?s microdim:countryOfMeasurement ?countryofmeasurement .
+  FILTER(?countryofmeasurement= <https://iisg.amsterdam/microheights/code/country/Portugal>)
+}
+GROUP BY ?bdec ORDER BY ?bdec

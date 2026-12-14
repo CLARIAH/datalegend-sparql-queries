@@ -1,0 +1,70 @@
+#+ summary: BaselineGermanyvAsiaPublic
+#+ description: The development of stature as the average height of adult men per decade among the 4 countries that fit the criteria we set for our baseline: a strict selection of dataset types and the individuals were still living in the country they were born in - Philippines, Pakistan and India aggregated into an average for Asia.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:JettenL
+# druid-url: https://druid.datalegend.net/JettenL/-/queries/BaselineGermanyvAsiaPublic/2
+# druid-dataset: dataLegend/microHeights
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: Charts
+# druid-updated: 2026-01-27T12:19:04.890Z
+# druid-story: JettenL/GreatDivergence
+PREFIX heightscountry: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sex: <https://iisg.amsterdam/microheights/code/sex/>
+PREFIX DatasetType: <https://iisg.amsterdam/microheights/code/sample_type>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT  ?BirthDecade ?sample (avg(?height_germany) as ?Germany) (avg(?height_asia) as ?BaselineAsia)
+		#(count(?height_germany) as ?n_height_germany) (count(?height_asia) as ?n_height_asia)
+
+WHERE {
+  {
+    ?sub microdim:ht_cm ?height_germany.
+    ?sub microdim:sex sex:male .
+    ?sub microdim:dataset ?dataset_germany .
+    ?sub microdim:countryOfMeasurement ?germany_country .
+    #?sub microdim:sample_type ?sample .
+    ?sub microdim:qdec ?qdec .
+    ?sub microdim:age ?age . 
+    ?sub microdim:countryOfResidence ?CoR . 
+    ?sub microdim:countryOfBirth ?CoB .
+    ?sub microdim:bdec ?BirthDecade .
+    ?sub microdim:byear ?Birthyear .
+    
+    #FILTER(?dataset = microheights:__we_nl_1820_priso_2010_debeer.dta.csv || microheights:__we_nl_1820_priso_2010_debeer.dta.csv )
+    
+   VALUES ?germany_country {heightscountry:Germany heightscountry:de}
+  #VALUES ?DatasetType {DatasetType:anthropological_survey DatasetType:census_sample DatasetType:conscripts DatasetType:hospital DatasetType:ethnographic_survey }
+  }
+ 
+ UNION{
+    
+    ?sub2 microdim:ht_cm ?height_asia .
+    ?sub2 microdim:sex sex:male .
+    ?sub2 microdim:dataset ?dataset_asia .
+    ?sub2 microdim:countryOfMeasurement ?asia_country .
+    #?sub2 microdim:sample_type ?sample .
+    ?sub2 microdim:qdec ?qdec .
+    ?sub2 microdim:age ?age . 
+    ?sub2 microdim:countryOfResidence ?CoR . 
+    ?sub2 microdim:countryOfBirth ?CoB .
+    ?sub2 microdim:bdec ?BirthDecade .
+    ?sub2 microdim:byear ?Birthyear .
+    
+    #FILTER(?dataset = microheights:__we_nl_1820_priso_2010_debeer.dta.csv || microheights:__we_nl_1820_priso_2010_debeer.dta.csv )
+    VALUES ?asia_country {heightscountry:Pakistan heightscountry:pk heightscountry:India heightscountry:in heightscountry:Philippines heightscountry:ph}
+    #VALUES ?DatasetType {DatasetType:anthropological_survey DatasetType:census_sample DatasetType:conscripts DatasetType:hospital DatasetType:ethnographic_survey }
+  }
+  
+  FILTER (?age >17). #Levert Problemen op
+  FILTER (?CoR = ?CoB). 
+  FILTER (?Birthyear > "1799"^^xsd:gYear).
+  FILTER (?Birthyear < "1900"^^xsd:gYear).
+  #FILTER (?qdec <= "1900"^^xsd:gYear)
+  FILTER (?DatasetType = DatasetType:anthropological_survey || DatasetType:census_sample || DatasetType:conscripts || DatasetType:hospital || DatasetType:ethnographic_survey) .
+  }
+GROUP BY ?BirthDecade ?sample
+ORDER BY ASC (?BirthDecade)

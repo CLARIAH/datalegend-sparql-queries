@@ -1,0 +1,40 @@
+#+ summary: python-dataset
+#+ description: query to generate simple dataset for python course
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RubenS
+# druid-url: https://druid.datalegend.net/RubenS/-/queries/python-dataset/2
+# druid-dataset: dataLegend/microHeights
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX heightscountry: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sex: <https://iisg.amsterdam/microheights/code/sex/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+
+SELECT  ?dataset_string ?country_string (xsd:int(round(avg(?qdec2))) as ?avg_year_obs) ?type (count(?male_id) as ?n_individuals) (xsd:int(avg(?height_cm)) as ?avg_height) 
+ WHERE {
+     
+      ?male_id microdim:ht_cm ?height_cm ;
+         microdim:sex sex:male ;
+         microdim:sample_type ?sample_type ;
+         microdim:qyear ?qyear ;
+         microdim:countryOfMeasurement ?country ;
+		 microdim:dataset ?dataset .
+  
+  BIND(xsd:int(YEAR(?qyear)) as ?qdec2)
+  BIND(STRAFTER(STR(?sample_type), "https://iisg.amsterdam/microheights/code/sample_type/") as ?type)
+  BIND(STRAFTER(STR(?dataset), "_") as ?dataset_string)
+  BIND(STRAFTER(STR(?country), "country/") as ?country_string)
+}
+  
+         
+ORDER BY ASC (?qdec_str)

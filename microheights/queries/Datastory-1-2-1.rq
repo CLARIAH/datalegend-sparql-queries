@@ -1,0 +1,137 @@
+#+ summary: Datastory-1-2-1
+#+ description: Average height of all men, between the ages of 19 and 55, of prisoner samples (clean data), per country of birth, ordered by continent, for the nineteenth-century. Hovering over a country will indicate the average height.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RaaijmakersW
+# druid-url: https://druid.datalegend.net/RaaijmakersW/-/queries/Datastory-1-2-1/8
+# druid-dataset: dataLegend/microHeights
+# druid-version: 8
+# druid-access: public
+# druid-visualisation: geo
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX bif: <http://www.openlinksw.com/schemas/bif#>
+PREFIX country: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sample_type: <https://iisg.amsterdam/microheights/code/sample_type/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ 
+SELECT ?country ?iso_ht ?country_cshapes ?countrydate ?observations ?wkt ?wktTooltip ?wktColor
+{
+  {
+    SELECT ?countrydate ?iso_ht ?cor ?wkt ?wktColor ?country_cshapes (avg(?ht) as ?avg_ht)
+    {
+      {
+        ?asia microdim:ht_cm ?ht ;
+              microdim:age ?age ;
+              microdim:bdec ?bdec ;
+              microdim:countryOfBirth ?country ;
+              microdim:female ?gender ;
+              microdim:sample_type ?sample_type .
+        VALUES ?country {country:cn country:in country:ir country:lb country:ph country:ru}
+        BIND(CONCAT('blues,', .75) AS ?wktColor)
+        FILTER(?sample_type = sample_type:prisoners)
+        FILTER(?age >= 19 && ?age <= 55)
+        FILTER(?gender = "0")
+        ?country microdim:isoAlpha2 ?iso_ht .
+        ?country_cshapes <https://iisg.amsterdam/vocab/isoAlpha2> ?iso_cshapes .
+        ?country_cshapes <https://iisg.amsterdam/vocab/cowEnd> ?countrydate .
+        ?country_cshapes geo:hasGeometry / geo:asWKT ?wkt
+        BIND(STR(?iso_cshapes) as ?iso_cshapes2)
+        FILTER(REGEX(?iso_ht,  "[A-Z]"))
+        FILTER(?iso_ht = ?iso_cshapes2)
+        FILTER(?countrydate > "2000-01-01"^^xsd:date)
+      }           
+      UNION
+      {
+        ?australia microdim:ht_cm ?ht ;
+                   microdim:age ?age ;
+                   microdim:bdec ?bdec ;
+                   microdim:countryOfBirth ?country ;
+                   microdim:female ?gender ;
+                   microdim:sample_type ?sample_type .
+        VALUES ?country {country:au}
+        BIND(CONCAT('reds,', .75) AS ?wktColor)
+        FILTER(?sample_type = sample_type:prisoners)
+        FILTER(?age >= 19 && ?age <= 55)
+        FILTER(?gender = "0")
+        ?country microdim:isoAlpha2 ?iso_ht .
+        ?country_cshapes <https://iisg.amsterdam/vocab/isoAlpha2> ?iso_cshapes .
+        ?country_cshapes <https://iisg.amsterdam/vocab/cowEnd> ?countrydate .
+        ?country_cshapes geo:hasGeometry / geo:asWKT ?wkt
+        BIND(STR(?iso_cshapes) AS ?iso_cshapes2)
+        FILTER(REGEX(?iso_ht,  "[A-Z]"))
+        FILTER(?iso_ht = ?iso_cshapes2)
+        FILTER(?countrydate > "2000-01-01"^^xsd:date)
+      }      
+      UNION
+      {
+        ?europe microdim:ht_cm ?ht ;
+                microdim:age ?age ;
+                microdim:bdec ?bdec ;
+                microdim:countryOfBirth ?country ;
+                microdim:female ?gender ;
+                microdim:sample_type ?sample_type .
+        VALUES ?country {country:at country:be country:ch country:de country:es country:fr country:ie country:it country:me country:pl country:pt country:ro country:uk}
+        BIND(CONCAT('oranges,', .75) AS ?wktColor)
+        FILTER(?sample_type = sample_type:prisoners)
+        FILTER(?age >= 19 && ?age <= 55)
+        FILTER(?gender = "0")
+        ?country microdim:isoAlpha2 ?iso_ht .
+        ?country_cshapes <https://iisg.amsterdam/vocab/isoAlpha2> ?iso_cshapes .
+        ?country_cshapes <https://iisg.amsterdam/vocab/cowEnd> ?countrydate .
+        ?country_cshapes geo:hasGeometry / geo:asWKT ?wkt
+        BIND(STR(?iso_cshapes) AS ?iso_cshapes2)
+        FILTER(REGEX(?iso_ht,  "[A-Z]"))
+        FILTER(?iso_ht = ?iso_cshapes2)
+        FILTER(?countrydate > "2000-01-01"^^xsd:date)
+      }      
+      UNION
+      {
+        ?n_america microdim:ht_cm ?ht ;
+                   microdim:age ?age ;
+                   microdim:bdec ?bdec ;
+                   microdim:countryOfBirth ?country ;
+                   microdim:female ?gender ;
+                   microdim:sample_type ?sample_type .
+        VALUES ?country {country:ca country:cr country:cu country:dm country:do country:jm country:mx country:pa country:us}
+        BIND(CONCAT('greens,', .75) AS ?wktColor)
+        FILTER(?sample_type = sample_type:prisoners)
+        FILTER(?age >= 19 && ?age <= 55)
+        FILTER(?gender = "0")
+        ?country microdim:isoAlpha2 ?iso_ht .
+        ?country_cshapes <https://iisg.amsterdam/vocab/isoAlpha2> ?iso_cshapes .
+        ?country_cshapes <https://iisg.amsterdam/vocab/cowEnd> ?countrydate .
+        ?country_cshapes geo:hasGeometry / geo:asWKT ?wkt
+        BIND(STR(?iso_cshapes) AS ?iso_cshapes2)
+        FILTER(REGEX(?iso_ht,  "[A-Z]"))
+        FILTER(?iso_ht = ?iso_cshapes2)
+        FILTER(?countrydate > "2000-01-01"^^xsd:date)
+      }      
+      UNION
+      {
+        ?s_america microdim:ht_cm ?ht ;
+                   microdim:age ?age ;
+                   microdim:bdec ?bdec ;
+                   microdim:countryOfBirth ?country ;
+                   microdim:female ?gender ;
+                   microdim:sample_type ?sample_type .
+        VALUES ?country {country:ar country:bo country:br country:cl country:co country:el country:mq country:pe country:py country:uy country:ve}
+        BIND(CONCAT('purples,', .75) AS ?wktColor)
+        FILTER(?sample_type = sample_type:prisoners)
+        FILTER(?age >= 19 && ?age <= 55)
+        FILTER(?gender = "0")
+        ?country microdim:isoAlpha2 ?iso_ht .
+        ?country_cshapes <https://iisg.amsterdam/vocab/isoAlpha2> ?iso_cshapes .
+        ?country_cshapes <https://iisg.amsterdam/vocab/cowEnd> ?countrydate .
+        ?country_cshapes geo:hasGeometry / geo:asWKT ?wkt
+        BIND(STR(?iso_cshapes) AS ?iso_cshapes2)
+        FILTER(REGEX(?iso_ht,  "[A-Z]"))
+        FILTER(?iso_ht = ?iso_cshapes2)
+        FILTER(?countrydate > "2000-01-01"^^xsd:date)
+      } 
+    }
+  }
+  BIND(xsd:int(?avg_ht) AS ?wktTooltip) .
+}
+ORDER BY ASC (?bdec)

@@ -1,0 +1,102 @@
+#+ summary: DS-Q-3-1
+#+ description: DS-Q-3-1
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:segerinkj
+# druid-url: https://druid.datalegend.net/segerinkj/-/queries/DS-Q-3-1/7
+# druid-dataset: dataLegend/microHeights
+# druid-version: 7
+# druid-access: public
+# druid-visualisation: Charts
+# druid-updated: 2026-01-19T08:51:58.843Z
+# druid-story: VDucatteeuw/Heightening-occupations-1
+# druid-story: segerinkj/Heightening-occupations-1
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX coded_occs: <https://iisg.amsterdam/resource/coded_occs/vocab/>
+PREFIX jobhoard: <https://iisg.amsterdam/resource/hsn/occupation/vocab/code/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sex: <https://iisg.amsterdam/microheights/code/sex/>
+
+
+SELECT 
+
+?bdec
+?N_occupation #total number of occupations in all individual datasets with decade reference (#1)
+?N_Hisclass #total number of occupations "added" by us to microHeights (#2)
+?N_Hisclass_Height #added occupations + available height (#3)
+?N_Hisclass_Height_Male # added occupations + available height + male (#4)
+?N_Hisclass_Height_Male_Age20to55 # added occupations + available height + male + age (#5)
+?PCT_Hisclass #pct of total number of occupations in all individual datasets with decade reference (#6)
+?PCT_Hisclass_Height
+?PCT_Hisclass_Height_Male
+?PCT_Hisclass_Height_Male_Age20to55
+ 
+WHERE
+{
+  SELECT
+                            ?bdec
+  							(count(?occupation) as ?N_occupation) #1
+  							(count(?hisclass_number) as ?N_Hisclass) #2
+  							(count(?Hisclass_Height) as ?N_Hisclass_Height) #3
+  							(count(?Hisclass_Height_Male) as ?N_Hisclass_Height_Male) #4
+ 						    (count(?Hisclass_Height_Male_Age20to55) as ?N_Hisclass_Height_Male_Age20to55) #5
+  
+  #6 (PCT based on float for .xxx)
+  ((xsd:float(?N_Hisclass)/(xsd:float(?N_occupation))*100) as ?PCT_Hisclass) 
+  ((xsd:float(?N_Hisclass_Height)/(xsd:float(?N_occupation))*100) as ?PCT_Hisclass_Height)
+  ((xsd:float(?N_Hisclass_Height_Male)/(xsd:float(?N_occupation))*100) as ?PCT_Hisclass_Height_Male) 
+  ((xsd:float(?N_Hisclass_Height_Male_Age20to55)/(xsd:float(?N_occupation))*100) as ?PCT_Hisclass_Height_Male_Age20to55)
+  
+            	WHERE {
+    {
+    #1
+      ?sub microdim:occupation ?occupation ;
+           microdim:bdec ?bdec .
+	}
+        
+    UNION  
+    {
+      #2
+      ?uri_mh coded_occs:URI_MH ?occupation_microheight ;  
+    	      jobhoard:hisclass ?hisclass_number.
+      ?microheights_individual microdim:occupation ?occupation_microheight ;
+                               microdim:bdec ?bdec .  
+      }
+      
+     UNION
+    {
+      #3
+           	?uri_mh coded_occs:URI_MH ?occupation_microheight ;  
+    	    jobhoard:hisclass ?hisclass_number_height.
+      ?microheights_individual microdim:occupation ?occupation_microheight ;
+                               microdim:ht_cm ?Hisclass_Height ;
+         					   microdim:bdec ?bdec .
+	}
+    
+        UNION  
+    {    
+      # 4
+           	?uri_mh coded_occs:URI_MH ?occupation_microheight ;  
+    	    jobhoard:hisclass ?hisclass_number_height.
+      ?microheights_individual microdim:occupation ?occupation_microheight ;
+      						   microdim:ht_cm ?Hisclass_Height_Male ;
+                               microdim:sex sex:male ;
+         					   microdim:bdec ?bdec .      
+      }
+    
+        UNION
+        {
+      #5
+           	?uri_mh coded_occs:URI_MH ?occupation_microheight ;  
+    	    jobhoard:hisclass ?hisclass_number_height.
+      ?microheights_individual microdim:occupation ?occupation_microheight ;
+                               microdim:ht_cm ?Hisclass_Height_Male_Age20to55 ;
+                               microdim:sex sex:male;
+                               microdim:age ?age20to55 .
+                               FILTER(?age20to55 > 19 && ?age20to55 < 56) .
+      ?microheights_individual  microdim:bdec ?bdec .
+	}
+    
+    
+}GROUP BY ?bdec}
+ORDER BY ASC (?bdec)

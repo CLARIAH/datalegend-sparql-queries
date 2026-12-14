@@ -1,0 +1,68 @@
+#+ summary: Datastory-1-2-2
+#+ description: Average height of all measurements of prisoner samples, per country of measurement, ordered by the decade of birth, for the nineteenth-century.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:VriesS
+# druid-url: https://druid.datalegend.net/VriesS/-/queries/Datastory-1-2-2/5
+# druid-dataset: dataLegend/microHeights
+# druid-version: 5
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX country: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sample_type: <https://iisg.amsterdam/microheights/code/sample_type/>
+ 
+SELECT ?bdec (AVG(?ht_au) as ?Australia) (AVG(?ht_cz) as ?Czech_Republic) (AVG(?ht_pe) as ?Peru) (AVG(?ht_uk) as ?United_Kingdom) (AVG(?ht_us) as ?United_States)
+
+WHERE
+{
+  {
+    ?Australia microdim:countryOfMeasurement country:Australia ;
+               microdim:sample_type sample_type:prisoners ;
+               microdim:age ?age ;
+               microdim:bdec ?bdec ;
+               microdim:female ?gender ;
+               microdim:ht_cm ?ht_au .
+  }
+  UNION
+  {
+    ?Czech_Republic microdim:countryOfMeasurement country:Czech_Republic ;
+                    microdim:sample_type sample_type:prisoners ;
+                    microdim:age ?age ;
+                    microdim:bdec ?bdec ;
+                    microdim:female ?gender ;
+                    microdim:ht_cm ?ht_cz .
+  }
+  UNION
+  {
+    ?Peru microdim:countryOfMeasurement country:Peru ;
+          microdim:sample_type sample_type:prisoners ;
+          microdim:age ?age ;
+          microdim:bdec ?bdec ;
+          microdim:female ?gender ;
+          microdim:ht_cm ?ht_pe .
+  }
+  UNION
+  {
+    ?United_Kingdom microdim:countryOfMeasurement country:United_Kingdom ;
+                    microdim:sample_type sample_type:prisoners ;
+                    microdim:age ?age ;
+                    microdim:bdec ?bdec ;
+                    microdim:female ?gender ;
+                    microdim:ht_cm ?ht_uk .
+  }
+  UNION
+  {
+    ?United_States microdim:countryOfMeasurement country:United_States ;
+                   microdim:sample_type sample_type:prisoners ;
+                   microdim:age ?age ;
+                   microdim:bdec ?bdec ;
+                   microdim:female ?gender ;
+                   microdim:ht_cm ?ht_us .
+  }
+  FILTER(?age >= 19 && ?age <= 55)
+  FILTER(?gender = "0")
+}
+
+ORDER BY ASC (?bdec)

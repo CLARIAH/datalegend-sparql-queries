@@ -1,0 +1,35 @@
+#+ summary: avg-height-country
+#+ description: avg-height-country
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/avg-height-country/5
+# druid-dataset: dataLegend/microHeights
+# druid-version: 5
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+
+
+SELECT  ?qdec (AVG(?ht) as ?avg_height)  
+
+WHERE {
+      
+  	?s microdim:qdec ?qdec .
+    ?s microdim:ht_cm ?ht .
+    
+    # additional variables that can be added (list is not exhaustive)
+    
+    #   ?s microdim:countryOfMeasurement ?country .
+    #	?s microdim:sex ?sex . 
+    #   ?s microdim:sample_type ?sample_type.
+    
+      FILTER(?qdec >= "1850"^^xsd:gYear) # select a specific year, or range (don't forget the data type annotation here)
+       
+     
+    }
+
+ORDER BY ASC (?qdec) # order results by variable (ASC = ascending, DESC = descending)

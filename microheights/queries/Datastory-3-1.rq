@@ -1,0 +1,34 @@
+#+ summary: Datastory-3-1
+#+ description: Datastory-3-1
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RaaijmakersW
+# druid-url: https://druid.datalegend.net/RaaijmakersW/-/queries/Datastory-3-1/6
+# druid-dataset: dataLegend/microHeights
+# druid-version: 6
+# druid-access: public
+# druid-visualisation: pivot
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+
+SELECT ?dataset
+       ?byear
+	   ?ht_cm
+
+
+WHERE {
+       ?s microdim:dataset ?dataset .
+  	   ?s microdim:byear ?byear .
+       ?s microdim:ht_cm ?ht_cm .
+
+
+FILTER(?dataset = microheights:__we_de_1800_consc_2000_baten_tcft.dta.csv)
+    }
+
+
+ORDER BY ASC (?byear)

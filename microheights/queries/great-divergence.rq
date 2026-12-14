@@ -1,0 +1,51 @@
+#+ summary: great-divergence
+#+ description: great-divergence
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/great-divergence/2
+# druid-dataset: dataLegend/microHeights
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX heightscountry: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sex: <https://iisg.amsterdam/microheights/code/sex/>
+
+SELECT  ?qdec ?sample (avg(?height_europe) as ?avg_height_europe) (avg(?height_asia) as ?avg_height_asia)
+		(count(?height_europe) as ?n_height_europe) (count(?height_asia) as ?n_height_asia)
+
+WHERE {
+  {
+    ?sub microdim:ht_cm ?height_europe .
+    ?sub microdim:sex sex:male .
+    ?sub microdim:dataset ?dataset_europe .
+    ?sub microdim:countryOfMeasurement ?europe_country .
+    ?sub microdim:sample_type ?sample .
+    ?sub microdim:qdec ?qdec .
+    
+  #  FILTER(?dataset = microheights:__we_nl_1820_priso_2010_debeer.dta.csv || microheights:__we_nl_1820_priso_2010_debeer.dta.csv )
+    
+      
+      VALUES ?europe_country {heightscountry:Germany heightscountry:France heightscountry:United_Kingdom}
+  
+  }
+ 
+ UNION{
+    
+    ?sub2 microdim:ht_cm ?height_asia .
+    ?sub2 microdim:sex sex:male .
+    ?sub2 microdim:dataset ?dataset_asia .
+    ?sub2 microdim:countryOfMeasurement ?pakistan_india_china .
+    ?sub2 microdim:sample_type ?sample .
+    ?sub2 microdim:qdec ?qdec .
+    
+  #  FILTER(?dataset = microheights:__we_nl_1820_priso_2010_debeer.dta.csv || microheights:__we_nl_1820_priso_2010_debeer.dta.csv )
+    VALUES ?pakistan_india_china {heightscountry:Pakistan heightscountry:India heightscountry:China}
+  }
+  
+  
+  }
+ORDER BY ASC (?qdec)

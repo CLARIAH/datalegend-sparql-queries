@@ -1,0 +1,83 @@
+#+ summary: TableCountriesPublic
+#+ description: Table of observations for the 4 countries that fit the criteria we set for our baseline: a strict selection of dataset types and the individuals were still living in the country they were born in.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:JettenL
+# druid-url: https://druid.datalegend.net/JettenL/-/queries/TableCountriesPublic/3
+# druid-dataset: dataLegend/microHeights
+# druid-version: 3
+# druid-access: public
+# druid-visualisation: Table
+# druid-updated: 2026-01-27T12:20:01.338Z
+# druid-story: JettenL/GreatDivergence
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX Country: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX Sex: <https://iisg.amsterdam/microheights/code/sex/>
+PREFIX DatasetType: <https://iisg.amsterdam/microheights/code/sample_type/>
+
+
+SELECT DISTINCT ?DecadeBirth (Count(?ht_pk) As ?n_Pakistan) (Count(?ht_in) as ?n_India) (Count(?ht_ph) as ?n_Philippines) (Count(?ht_de) as ?n_Germany) WHERE {
+{?sub microdim:sample_type ?DatasetType ;
+microdim:byear ?Birthyear ;
+microdim:sex ?Gender ;
+microdim:ht_cm ?ht_pk;
+microdim:countryOfResidence ?CoR;
+microdim:countryOfBirth ?CountryOfBirth;
+microdim:age ?AgeOfIndividual;
+microdim:bdec ?DecadeBirth .
+    
+    VALUES ?CountryOfBirth {Country:pk}
+}
+
+UNION {
+    
+{?sub2 microdim:sample_type ?DatasetType ;
+microdim:byear ?Birthyear ;
+microdim:sex ?Gender ;
+microdim:ht_cm ?ht_in;
+microdim:countryOfResidence ?CoR;
+microdim:countryOfBirth ?CountryOfBirth;
+microdim:age ?AgeOfIndividual;
+microdim:bdec ?DecadeBirth .   
+      
+      VALUES ?CountryOfBirth {Country:in}
+    }
+  }
+UNION {
+    {?sub3 microdim:sample_type ?DatasetType ;
+microdim:byear ?Birthyear ;
+microdim:sex ?Gender ;
+microdim:ht_cm ?ht_ph;
+microdim:countryOfResidence ?CoR;
+microdim:countryOfBirth ?CountryOfBirth;
+microdim:age ?AgeOfIndividual;
+microdim:bdec ?DecadeBirth .
+    }
+    VALUES ?CountryOfBirth {Country:ph}
+  }
+
+UNION {
+        {?sub4 microdim:sample_type ?DatasetType ;
+microdim:byear ?Birthyear ;
+microdim:sex ?Gender ;
+microdim:ht_cm ?ht_de;
+microdim:countryOfResidence ?CoR;
+microdim:countryOfBirth ?CountryOfBirth;
+microdim:age ?AgeOfIndividual;
+microdim:bdec ?DecadeBirth .
+    }
+    VALUES ?CountryOfBirth {Country:de}
+  }
+  
+VALUES ?Gender {Sex:male}
+VALUES ?DatasetType {DatasetType:anthropological_survey DatasetType:census_sample DatasetType:conscripts DatasetType:hospital DatasetType:ethnographic_survey }
+FILTER (?AgeOfIndividual >17).
+FILTER (?CoR = ?CountryOfBirth).
+FILTER (?Birthyear > "1799"^^xsd:gYear).
+FILTER (?Birthyear < "1900"^^xsd:gYear).
+}GROUP BY ?DecadeBirth
+ORDER BY (?DecadeBirth)

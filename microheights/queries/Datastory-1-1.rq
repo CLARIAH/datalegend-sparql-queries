@@ -1,0 +1,42 @@
+#+ summary: Datastory-1-1
+#+ description: Average height of all men, between the ages of 19 and 55, of prisoner samples on the one hand and conscript samples on the other (cleaner data), ordered by the decade of birth, for the nineteenth-century.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RaaijmakersW
+# druid-url: https://druid.datalegend.net/RaaijmakersW/-/queries/Datastory-1-1/7
+# druid-dataset: dataLegend/microHeights
+# druid-version: 7
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sample_type: <https://iisg.amsterdam/microheights/code/sample_type/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ 
+SELECT ?bdec (AVG(?ht_prisoners) as ?Prisoners) (AVG(?ht_conscripts) as ?Conscripts)
+
+WHERE
+{ 
+  {
+    ?prisoners microdim:ht_cm ?ht_prisoners ;
+               microdim:sample_type sample_type:prisoners ;
+               microdim:age ?age ;
+               microdim:bdec ?bdec ;
+               microdim:female ?gender .
+  }
+  
+  UNION
+  {
+    ?conscripts microdim:ht_cm ?ht_conscripts ;
+                microdim:sample_type sample_type:conscripts ;
+                microdim:age ?age ;
+                microdim:bdec ?bdec ;
+                microdim:female ?gender .
+  }
+      
+  FILTER(?age >= 19 && ?age <= 55)
+  FILTER(?bdec >= "1800"^^xsd:gYear && ?bdec <= "1900"^^xsd:gYear)
+  FILTER(?gender = "0")
+}
+
+ORDER BY ASC (?bdec)

@@ -1,0 +1,67 @@
+#+ summary: DS-Q-4
+#+ description: DS-Q-4
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:segerinkj
+# druid-url: https://druid.datalegend.net/segerinkj/-/queries/DS-Q-4/8
+# druid-dataset: dataLegend/microHeights
+# druid-version: 8
+# druid-access: public
+# druid-visualisation: Charts
+# druid-updated: 2026-01-30T12:36:20.642Z
+# druid-story: VDucatteeuw/Heightening-occupations-1
+# druid-story: segerinkj/Heightening-occupations-1
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sex: <https://iisg.amsterdam/microheights/code/sex/>
+PREFIX coded_occs: <https://iisg.amsterdam/resource/coded_occs/vocab/>
+PREFIX jobhoard: <https://iisg.amsterdam/resource/hsn/occupation/vocab/code/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ 
+ 
+SELECT
+?bdec
+?AVG_Hisco_Height_Male_Age20to55
+?AVG_AllOcc_Height_Male_Age20to55
+ 
+{
+ 
+SELECT
+
+?bdec
+(AVG(?Hisco_Height_Male_Age20to55) as ?AVG_Hisco_Height_Male_Age20to55)
+(AVG (?AllOcc_Height_Male_Age20to55) as ?AVG_AllOcc_Height_Male_Age20to55)
+  
+WHERE
+	{
+  	  {
+  
+  ?microheights_individual microdim:occupation ?occupation_microheight .
+  ?uri_mh coded_occs:URI_MH ?occupation_microheight ;
+  		  jobhoard:hisco ?hisco .
+ 
+  ?microheights_individual microdim:ht_cm ?Hisco_Height_Male_Age20to55 ;
+                           microdim:sex sex:male ; 
+                           microdim:bdec ?bdec;
+                           microdim:age ?age . 
+                           FILTER(?age > 19 && ?age < 56) 
+      BIND(xsd:integer(STRAFTER(STR(?hisco), "/code/hisco/")) as ?hisco_integer)
+      FILTER(?hisco_integer = 99900 || ?hisco_integer = 99920 || ?hisco_integer = 61220 || ?hisco_integer = 54020 || ?hisco_integer = 80110)
+            #VALUES ?bdec {"1720"^^xsd:gYear "1720"^^xsd:gYear "1730"^^xsd:gYear "1740"^^xsd:gYear "1750"^^xsd:gYear "1760"^^xsd:gYear "1770"^^xsd:gYear "1780"^^xsd:gYear "1790"^^xsd:gYear "1800"^^xsd:gYear "1810"^^xsd:gYear "1820"^^xsd:gYear "1830"^^xsd:gYear "1840"^^xsd:gYear "1850"^^xsd:gYear "1860"^^xsd:gYear "1870"^^xsd:gYear "1880"^^xsd:gYear "1890"^^xsd:gYear "1900"^^xsd:gYear "1910"^^xsd:gYear }
+      
+  	  }
+   
+    UNION
+
+   	 {
+  ?microheights_individual microdim:occupation ?occupation_microheight ;   
+  						   microdim:ht_cm ?AllOcc_Height_Male_Age20to55 ;                                 
+                           microdim:bdec ?bdec;
+                           microdim:age ?age . 
+                           FILTER(?age > 19 && ?age < 56)
+      #VALUES ?bdec {"1720"^^xsd:gYear "1720"^^xsd:gYear "1730"^^xsd:gYear "1740"^^xsd:gYear "1750"^^xsd:gYear "1760"^^xsd:gYear "1770"^^xsd:gYear "1780"^^xsd:gYear "1790"^^xsd:gYear "1800"^^xsd:gYear "1810"^^xsd:gYear "1820"^^xsd:gYear "1830"^^xsd:gYear "1840"^^xsd:gYear "1850"^^xsd:gYear "1860"^^xsd:gYear "1870"^^xsd:gYear "1880"^^xsd:gYear "1890"^^xsd:gYear "1900"^^xsd:gYear "1910"^^xsd:gYear }
+        
+   	 }
+	}
+  GROUP BY ?bdec ?AVG_Hisco_Height_Male_Age20to55 ?AVG_AllOcc_Height_Male_Age20to55
+}
+ORDER BY ASC (?bdec)

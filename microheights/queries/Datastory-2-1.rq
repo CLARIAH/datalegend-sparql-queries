@@ -1,0 +1,43 @@
+#+ summary: Datastory-2-1
+#+ description: Data evaluation of the comparison of the average height of men and women within prisoner datasets, excluding the Dutch sample (only women), and including a trend, along with sample sizes, ordered by decade of birth.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RaaijmakersW
+# druid-url: https://druid.datalegend.net/RaaijmakersW/-/queries/Datastory-2-1/3
+# druid-dataset: dataLegend/microHeights
+# druid-version: 3
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sample_type: <https://iisg.amsterdam/microheights/code/sample_type/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sex: <https://iisg.amsterdam/microheights/code/sex/>
+ 
+SELECT ?Birth_year (count(?height_male) as ?Male_N) (avg(?height_male) as ?Male_height_avg) (min(?height_male) as ?Male_height_min) (max(?height_male) as ?Male_height_max) (count(?height_female) as ?Female_N) (avg(?height_female) as ?Female_height_avg) (min(?height_female) as ?Female_height_min) (max(?height_female) as ?Female_height_max)
+
+WHERE
+{ 
+  {
+    ?prisoners microdim:ht_cm ?ht_prisoners ;
+    microdim:ht_cm ?height_male ;
+               microdim:sample_type sample_type:prisoners ;
+               microdim:age ?age ;
+               microdim:byear ?Birth_year ;
+               microdim:sex sex:male .
+  }
+  
+UNION {
+     ?prisoners microdim:ht_cm ?ht_prisoners ;
+                microdim:ht_cm ?height_female ;
+                microdim:sample_type sample_type:prisoners ;
+                microdim:age ?age ;
+                microdim:byear ?Birth_year ;
+                microdim:sex sex:female .
+  }
+  
+  FILTER(?age >= 19 && ?age <= 55)
+  FILTER(?Birth_year >= "1800"^^xsd:gYear && ?Birth_year <= "1900"^^xsd:gYear)
+}
+
+ORDER BY ASC (?Birth_year)

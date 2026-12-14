@@ -1,0 +1,31 @@
+#+ summary: coded-occupations
+#+ description: Deze query gebruikt de dataset gecodeerde beroepen van Nick van den Broeck (et al.) om van microheights beroepen de gerelateerde hisco/hiscam op te vragen. Merk op dat dit niet alle beroepen zijn, maar een subset (verm. de meest voorkomende).
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RubenS
+# druid-url: https://druid.datalegend.net/RubenS/-/queries/coded-occupations/1
+# druid-dataset: dataLegend/microHeights
+# druid-version: 1
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX schema: <http://schema.org/>
+PREFIX heightscountry: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sex: <https://iisg.amsterdam/microheights/code/sex/>
+
+PREFIX coded_occs: <https://iisg.amsterdam/resource/coded_occs/vocab/>
+PREFIX jobhoard: <https://iisg.amsterdam/resource/hsn/occupation/vocab/code/>
+
+SELECT  * WHERE {
+  
+  ?microheights_individual microdim:occupation ?occupation_microheight .
+  ?uri_mh coded_occs:URI_MH ?occupation_microheight . # de relatie gaat hier als volgt: via de occupation uit microHeights, terug naar de URI uit de gecodeerde dataset
+  ?uri_mh jobhoard:hisco ?hisco . # eenmaal bij die URI kun je alle hisco etc. opvragen
+  ?uri_mh jobhoard:hiscam_U1 ?hiscam_u1 .
+  ?uri_mh jobhoard:hisclass ?hisclass .
+  ?uri_mh jobhoard:hisclass5 ?hisclass5 .
+  
+  
+} LIMIT 1000

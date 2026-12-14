@@ -1,0 +1,41 @@
+#+ summary: DS-Q-2-1
+#+ description: DS-Q-2-1
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:segerinkj
+# druid-url: https://druid.datalegend.net/segerinkj/-/queries/DS-Q-2-1/3
+# druid-dataset: dataLegend/microHeights
+# druid-version: 3
+# druid-access: public
+# druid-visualisation: Charts
+# druid-updated: 2026-01-19T08:51:05.907Z
+# druid-story: VDucatteeuw/Heightening-occupations-1
+# druid-story: segerinkj/Heightening-occupations-1
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX occupation: <https://iisg.amsterdam/microheights/code/occupation/>
+ 
+SELECT ?dataset ?N_occupation ?N_height ?percent
+ 
+{
+  SELECT
+                              ?dataset
+                              (count(?occupation) as ?N_occupation)
+                              (count(?height_cm) as ?N_height)
+                              (?N_occupation*100/?N_height as ?percent)
+  
+                  WHERE {{
+                              ?sub microdim:dataset ?dataset .   
+                      ?sub microdim:occupation ?occupation .
+                              #FILTER(?occupation = occupation:unskilled).
+							  ##FILTER(?occupation = occupation:dienstmagd).
+                                    
+      }
+UNION{
+      ?sub microdim:dataset ?dataset .
+                    VALUES (?height_cm) {(microdim:ht_cm)}
+}}GROUP BY ?dataset}
+ 
+ORDER BY DESC (?percent)

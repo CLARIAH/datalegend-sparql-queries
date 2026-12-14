@@ -1,0 +1,116 @@
+#+ summary: DS-Q-5
+#+ description: DS-Q-5
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:segerinkj
+# druid-url: https://druid.datalegend.net/segerinkj/-/queries/DS-Q-5/7
+# druid-dataset: dataLegend/microHeights
+# druid-version: 7
+# druid-access: public
+# druid-visualisation: Charts
+# druid-updated: 2026-01-30T12:37:13.186Z
+# druid-story: VDucatteeuw/Heightening-occupations-1
+# druid-story: segerinkj/Heightening-occupations-1
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sex: <https://iisg.amsterdam/microheights/code/sex/>
+PREFIX coded_occs: <https://iisg.amsterdam/resource/coded_occs/vocab/>
+PREFIX jobhoard: <https://iisg.amsterdam/resource/hsn/occupation/vocab/code/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ 
+
+SELECT
+?AVG_Height_Labourer
+?AVG_Height_DayLabourer
+?AVG_Height_Farmer
+?AVG_Height_Shoemaker
+
+
+{
+ 
+SELECT
+
+  ?bdec
+(AVG(?height_HISCO_99900) as ?AVG_Height_Labourer)
+(AVG(?height_HISCO_99920) as ?AVG_Height_DayLabourer)
+(AVG(?height_HISCO_61220) as ?AVG_Height_Farmer)
+(AVG(?height_HISCO_80110) as ?AVG_Height_Shoemaker)
+  
+ 
+ 
+WHERE 
+{
+    {
+ 
+  ?microheights_individual microdim:occupation ?occupation_microheight .
+  ?uri_mh coded_occs:URI_MH ?occupation_microheight .
+  ?uri_mh jobhoard:hisco ?hisco .
+ 
+  ?microheights_individual microdim:ht_cm ?height_HISCO_99900 ;
+                                 microdim:sex sex:male ; 
+                                       microdim:bdec ?bdec;
+                                       microdim:age ?age . 
+                                       FILTER(?age > 19 && ?age < 56) 
+      BIND(xsd:integer(STRAFTER(STR(?hisco), "/code/hisco/")) as ?hisco_integer)
+      FILTER(?hisco_integer = 99900)
+            VALUES ?bdec {"1720"^^xsd:gYear "1730"^^xsd:gYear "1740"^^xsd:gYear "1750"^^xsd:gYear "1760"^^xsd:gYear "1770"^^xsd:gYear "1780"^^xsd:gYear "1790"^^xsd:gYear "1800"^^xsd:gYear "1810"^^xsd:gYear "1820"^^xsd:gYear "1830"^^xsd:gYear "1840"^^xsd:gYear "1850"^^xsd:gYear "1860"^^xsd:gYear "1870"^^xsd:gYear "1880"^^xsd:gYear "1890"^^xsd:gYear "1900"^^xsd:gYear "1910"^^xsd:gYear}
+      }
+  
+  UNION{
+  
+    ?microheights_individual microdim:occupation ?occupation_microheight .
+  ?uri_mh coded_occs:URI_MH ?occupation_microheight .
+  ?uri_mh jobhoard:hisco ?hisco .
+ 
+  ?microheights_individual microdim:ht_cm ?height_HISCO_99920 ;
+                                 microdim:sex sex:male ; 
+                                       microdim:bdec ?bdec;
+                                       microdim:age ?age . 
+                                       FILTER(?age > 19 && ?age < 56) 
+      BIND(xsd:integer(STRAFTER(STR(?hisco), "/code/hisco/")) as ?hisco_integer)
+      FILTER(?hisco_integer = 99920)
+            VALUES ?bdec {"1720"^^xsd:gYear "1730"^^xsd:gYear "1740"^^xsd:gYear "1750"^^xsd:gYear "1760"^^xsd:gYear "1770"^^xsd:gYear "1780"^^xsd:gYear "1790"^^xsd:gYear "1800"^^xsd:gYear "1810"^^xsd:gYear "1820"^^xsd:gYear "1830"^^xsd:gYear "1840"^^xsd:gYear "1850"^^xsd:gYear "1860"^^xsd:gYear "1870"^^xsd:gYear "1880"^^xsd:gYear "1890"^^xsd:gYear "1900"^^xsd:gYear "1910"^^xsd:gYear}
+            }
+    
+    UNION{
+  
+    ?microheights_individual microdim:occupation ?occupation_microheight .
+  ?uri_mh coded_occs:URI_MH ?occupation_microheight .
+  ?uri_mh jobhoard:hisco ?hisco .
+ 
+  ?microheights_individual microdim:ht_cm ?height_HISCO_61220 ;
+                                 microdim:sex sex:male ; 
+                                       microdim:bdec ?bdec;
+                                       microdim:age ?age .                                        
+                                       FILTER(?age > 19 && ?age < 56) 
+      BIND(xsd:integer(STRAFTER(STR(?hisco), "/code/hisco/")) as ?hisco_integer)
+      FILTER(?hisco_integer = 61220)
+                VALUES ?bdec {"1720"^^xsd:gYear "1730"^^xsd:gYear "1740"^^xsd:gYear "1750"^^xsd:gYear "1760"^^xsd:gYear "1770"^^xsd:gYear "1780"^^xsd:gYear "1790"^^xsd:gYear "1800"^^xsd:gYear "1810"^^xsd:gYear "1820"^^xsd:gYear "1830"^^xsd:gYear "1840"^^xsd:gYear "1850"^^xsd:gYear "1860"^^xsd:gYear "1870"^^xsd:gYear "1880"^^xsd:gYear "1890"^^xsd:gYear "1900"^^xsd:gYear "1910"^^xsd:gYear}
+    }
+ 
+   
+  UNION{
+  
+    ?microheights_individual microdim:occupation ?occupation_microheight .
+  ?uri_mh coded_occs:URI_MH ?occupation_microheight .
+  ?uri_mh jobhoard:hisco ?hisco .
+ 
+  ?microheights_individual microdim:ht_cm ?height_HISCO_80110 ;
+                                 microdim:sex sex:male ; 
+                                       microdim:bdec ?bdec;
+                                       microdim:age ?age .                                        
+                                       FILTER(?age > 19 && ?age < 56)
+      BIND(xsd:integer(STRAFTER(STR(?hisco), "/code/hisco/")) as ?hisco_integer)
+      FILTER(?hisco_integer = 80110)
+                VALUES ?bdec {"1720"^^xsd:gYear "1730"^^xsd:gYear "1740"^^xsd:gYear "1750"^^xsd:gYear "1760"^^xsd:gYear "1770"^^xsd:gYear "1780"^^xsd:gYear "1790"^^xsd:gYear "1800"^^xsd:gYear "1810"^^xsd:gYear "1820"^^xsd:gYear "1830"^^xsd:gYear "1840"^^xsd:gYear "1850"^^xsd:gYear "1860"^^xsd:gYear "1870"^^xsd:gYear "1880"^^xsd:gYear "1890"^^xsd:gYear "1900"^^xsd:gYear "1910"^^xsd:gYear}
+    }    
+
+    								
+
+   
+  }GROUP BY ?bdec
+}
+ 
+
+ORDER BY ASC (?bdec)

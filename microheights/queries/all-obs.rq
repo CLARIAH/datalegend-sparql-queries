@@ -1,0 +1,32 @@
+#+ summary: all-obs
+#+ description: all-obs
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RubenS
+# druid-url: https://druid.datalegend.net/RubenS/-/queries/all-obs/3
+# druid-dataset: dataLegend/microHeights
+# druid-version: 3
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX heightscountry: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+
+select distinct * {
+  
+  ?indiv a microheights:individual .
+optional {
+  ?indiv microdim:age ?age .
+  ?indiv microdim:sex ?sex .
+  ?indiv microdim:byear ?birth_year .
+  ?indiv microdim:countryOfMeasurement ?country_measurement .
+  ?indiv microdim:dataset ?dataset .
+  ?indiv microdim:sample_type ?data_type .
+    ?indiv microdim:countryOfResidence/ microdim:isoAlpha2 ?iso_code_country .}
+  
+}

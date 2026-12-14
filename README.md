@@ -25,6 +25,7 @@ One folder per dataset:
 | [`atm-clariah-demo/`](atm-clariah-demo/) | ATM-DEMO/ATM-CLARIAH-DEMO | 11 |
 | [`baghdad-to-london/`](baghdad-to-london/) | dataLegend/Baghdad-to-London | 2 |
 | [`catasto/`](catasto/) | dataLegend/Catasto | 9 |
+| [`microheights/`](microheights/) | dataLegend/microHeights | 53 |
 
 Each folder holds:
 

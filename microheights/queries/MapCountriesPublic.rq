@@ -1,0 +1,112 @@
+#+ summary: MapCountriesPublic
+#+ description: Map of the modern countries that include the geographic origins for the datasets that fit our criteria for the primary query.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:JettenL
+# druid-url: https://druid.datalegend.net/JettenL/-/queries/MapCountriesPublic/3
+# druid-dataset: dataLegend/microHeights
+# druid-version: 3
+# druid-access: public
+# druid-visualisation: Geo
+# druid-updated: 2026-01-27T12:14:37.440Z
+# druid-story: JettenL/GreatDivergence
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX Sex: <https://iisg.amsterdam/microheights/code/sex/>
+PREFIX Country: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX DatasetType: <https://iisg.amsterdam/microheights/code/sample_type/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX bif: <http://www.openlinksw.com/schemas/bif#>
+
+
+select  ?wkt ?cor ?iso_height ?country_cshapes ?countrydate ?observations   ?wktTooltip ?wktColor   
+{
+  {
+    select ?wkt ?countrydate ?iso_height ?cor  ?country_cshapes (avg(?height) as ?avg_height)  
+    {
+    {
+          ?sub microdim:sample_type ?DatasetType ;
+        microdim:byear ?Birthyear ;
+          microdim:sex ?Gender ;
+      microdim:ht_cm ?height ;       
+         microdim:age ?AgeOfIndividual;
+           microdim:countryOfResidence ?CoR;
+        microdim:countryOfBirth ?CountryOfBirth .
+        VALUES ?CountryOfBirth {Country:de}      
+?CountryOfBirth microdim:isoAlpha2 ?iso_height .
+?country_cshapes <https://iisg.amsterdam/vocab/isoAlpha2> ?iso_cshapes .
+?country_cshapes <https://iisg.amsterdam/vocab/cowEnd> ?countrydate .
+?country_cshapes geo:hasGeometry / geo:asWKT ?wkt .
+        BIND(STR(?iso_cshapes) as ?iso_cshapes2).
+        FILTER(REGEX(?iso_height,  "[A-Z]")).
+        FILTER(?iso_height = ?iso_cshapes2).
+        FILTER (?countrydate > "2000-01-01"^^xsd:date).
+    }
+      UNION
+    {
+          ?sub microdim:sample_type ?DatasetType ;
+        microdim:byear ?Birthyear ;
+          microdim:sex ?Gender ;
+      microdim:ht_cm ?height ;       
+         microdim:age ?AgeOfIndividual;
+           microdim:countryOfResidence ?CoR;
+        microdim:countryOfBirth ?CountryOfBirth .
+        VALUES ?CountryOfBirth {Country:in}      
+?CountryOfBirth microdim:isoAlpha2 ?iso_height .
+?country_cshapes <https://iisg.amsterdam/vocab/isoAlpha2> ?iso_cshapes .
+?country_cshapes <https://iisg.amsterdam/vocab/cowEnd> ?countrydate .
+?country_cshapes geo:hasGeometry / geo:asWKT ?wkt .
+        BIND(STR(?iso_cshapes) as ?iso_cshapes2).
+        FILTER(REGEX(?iso_height,  "[A-Z]")).
+        FILTER(?iso_height = ?iso_cshapes2).
+        FILTER (?countrydate > "2000-01-01"^^xsd:date).
+    }    
+       UNION
+    {
+          ?sub microdim:sample_type ?DatasetType ;
+        microdim:byear ?Birthyear ;
+          microdim:sex ?Gender ;
+      microdim:ht_cm ?height ;       
+         microdim:age ?AgeOfIndividual;
+           microdim:countryOfResidence ?CoR;
+        microdim:countryOfBirth ?CountryOfBirth .
+        VALUES ?CountryOfBirth {Country:ph}      
+?CountryOfBirth microdim:isoAlpha2 ?iso_height .
+?country_cshapes <https://iisg.amsterdam/vocab/isoAlpha2> ?iso_cshapes .
+?country_cshapes <https://iisg.amsterdam/vocab/cowEnd> ?countrydate .
+?country_cshapes geo:hasGeometry / geo:asWKT ?wkt .
+        BIND(STR(?iso_cshapes) as ?iso_cshapes2).
+        FILTER(REGEX(?iso_height,  "[A-Z]")).
+        FILTER(?iso_height = ?iso_cshapes2).
+        FILTER (?countrydate > "2000-01-01"^^xsd:date).
+    }    
+      UNION
+    {
+          ?sub microdim:sample_type ?DatasetType ;
+        microdim:byear ?Birthyear ;
+          microdim:sex ?Gender ;
+      microdim:ht_cm ?height ;       
+         microdim:age ?AgeOfIndividual;
+           microdim:countryOfResidence ?CoR;
+        microdim:countryOfBirth ?CountryOfBirth .
+        VALUES ?CountryOfBirth {Country:pk}      
+?CountryOfBirth microdim:isoAlpha2 ?iso_height .
+?country_cshapes <https://iisg.amsterdam/vocab/isoAlpha2> ?iso_cshapes .
+?country_cshapes <https://iisg.amsterdam/vocab/cowEnd> ?countrydate .
+?country_cshapes geo:hasGeometry / geo:asWKT ?wkt .
+        BIND(STR(?iso_cshapes) as ?iso_cshapes2).
+        FILTER(REGEX(?iso_height,  "[A-Z]")).
+        FILTER(?iso_height = ?iso_cshapes2).
+        FILTER (?countrydate > "2000-01-01"^^xsd:date).
+      }
+    }GROUP BY ?wkt ?countrydate ?iso_height ?cor ?country_cshapes
+  }  
+  bind(xsd:int(?avg_height) as ?avg_height2).
+  bind((?avg_height2) as ?wktTooltip).
+  #bind((bif:log((?observations / 58)) /  12) as ?observations2)
+  bind(concat('viridis,', bif:sqrt(?avg_height - 150) /6
+    ) as ?wktColor) . 
+}

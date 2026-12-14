@@ -1,0 +1,32 @@
+#+ summary: avgheightcountry
+#+ description: avgheightcountry
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:VriesS
+# druid-url: https://druid.datalegend.net/VriesS/-/queries/avgheightcountry/9
+# druid-dataset: dataLegend/microHeights
+# druid-version: 9
+# druid-access: public
+# druid-visualisation: pivot
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sample_type: <https://iisg.amsterdam/microheights/code/sample_type/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ 
+SELECT ?bdec
+
+WHERE {
+?china microdim:ht_cm ?ht ;
+       microdim:sample_type sample_type:prisoners ;
+       microdim:age ?age ;
+       microdim:bdec ?bdec ;
+       microdim:countryOfBirth ?cob ;
+       microdim:countryOfResidence ?cor ;
+       microdim:female ?gender .
+FILTER(?age >= 19 && ?age <= 55)
+FILTER(?bdec >= "1800"^^xsd:gYear && ?bdec <= "1900"^^xsd:gYear)
+FILTER(?cob = ?cor)
+FILTER(?gender = "0")
+}
+
+ORDER BY ASC (?bdec)

@@ -1,0 +1,43 @@
+#+ summary: heights-gdp
+#+ description: heights-gdp
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RubenS
+# druid-url: https://druid.datalegend.net/RubenS/-/queries/heights-gdp/1
+# druid-dataset: dataLegend/microHeights
+# druid-version: 1
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX cliodim: <https://iisg.amsterdam/clio/dimension/>
+PREFIX sdmxdim: <http://purl.org/linked-data/sdmx/2009/dimension#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX heightscountry: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sex: <https://iisg.amsterdam/microheights/code/sex/>
+PREFIX cliodim: <https://iisg.amsterdam/clio/dimension/>
+PREFIX sdmxdim: <http://purl.org/linked-data/sdmx/2009/dimension#>
+PREFIX clioctr: <https://iisg.amsterdam/clio/code/country/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (avg(?height) as ?height) (avg(?gdp_per_country)as ?gdp)  WHERE {
+      
+
+
+  ?clio cliodim:GDP_per_Capita ?gdp_per_country ;
+        sdmxdim:refPeriod ?year .
+   ?clio  sdmxdim:refArea / skos:closeMatch  ?country .
+
+  
+  ?heights microdim:ht_cm ?height ;
+           microdim:sex sex:male ;
+           microdim:qyear ?year.
+         
+   FILTER(?year < "1951"^^xsd:gYear)
+ 
+          }
+      
+ORDER BY ASC (?year)

@@ -1,0 +1,383 @@
+#+ summary: Datastory-1-2
+#+ description: Average height of all men, between the ages of 19 and 55, of prisoner samples (clean data), per country of birth, ordered by the decade of birth, for the nineteenth-century.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RaaijmakersW
+# druid-url: https://druid.datalegend.net/RaaijmakersW/-/queries/Datastory-1-2/16
+# druid-dataset: dataLegend/microHeights
+# druid-version: 16
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX country: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sample_type: <https://iisg.amsterdam/microheights/code/sample_type/>
+ 
+SELECT ?bdec (AVG(?ht_cn) as ?China) (AVG(?ht_in) as ?India) (AVG(?ht_ir) as ?Iran) (AVG(?ht_lb) as ?Lebanon) (AVG(?ht_ph) as ?Philippines) (AVG(?ht_ru) as ?Russia) (AVG(?ht_au) as ?Australia) (AVG(?ht_at) as ?Austria) (AVG(?ht_be) as ?Belgium) (AVG(?ht_ch) as ?Switzerland) (AVG(?ht_de) as ?Germany) (AVG(?ht_es) as ?Spain) (AVG(?ht_fr) as ?France) (AVG(?ht_ie) as ?Ireland) (AVG(?ht_it) as ?Italy) (AVG(?ht_me) as ?Montenegro) (AVG(?ht_pl) as ?Poland) (AVG(?ht_pt) as ?Portugal) (AVG(?ht_ro) as ?Romania) (AVG(?ht_uk) as ?United_Kingdom) (AVG(?ht_ca) as ?Canada) (AVG(?ht_cr) as ?Costa_Rica) (AVG(?ht_cu) as ?Cuba) (AVG(?ht_dm) as ?Dominica) (AVG(?ht_do) as ?Dominican_Republic) (AVG(?ht_jm) as ?Jamaica) (AVG(?ht_mx) as ?Mexico) (AVG(?ht_pa) as ?Panama) (AVG(?ht_us) as ?United_States) (AVG(?ht_ar) as ?Argentina) (AVG(?ht_bo) as ?Bolivia) (AVG(?ht_br) as ?Brazil) (AVG(?ht_cl) as ?Chile) (AVG(?ht_co) as ?Colombia) (AVG(?ht_ec) as ?Ecuador) (AVG(?ht_mq) as ?Martinique) (AVG(?ht_pe) as ?Peru) (AVG(?ht_py) as ?Paraguay) (AVG(?ht_uy) as ?Uruguay) (AVG(?ht_ve) as ?Venezuela)
+
+WHERE
+{
+  {
+    ?China microdim:countryOfBirth country:cn ;
+           microdim:sample_type sample_type:prisoners ;
+           microdim:age ?age ;
+           microdim:bdec ?bdec ;
+           microdim:female ?gender ;
+           microdim:ht_cm ?ht_cn .
+  }
+  UNION
+  {
+    ?India microdim:countryOfBirth country:in ;
+           microdim:sample_type sample_type:prisoners ;
+           microdim:age ?age ;
+           microdim:bdec ?bdec ;
+           microdim:female ?gender ;
+           microdim:ht_cm ?ht_in .
+  }
+  UNION
+  {
+    ?Iran microdim:countryOfBirth country:ir ;
+          microdim:sample_type sample_type:prisoners ;
+          microdim:age ?age ;
+          microdim:bdec ?bdec ;
+          microdim:female ?gender ;
+          microdim:ht_cm ?ht_ir .
+  }
+  UNION
+  {
+    ?Lebanon microdim:countryOfBirth country:lb ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_lb .
+  }
+  UNION
+  {
+    ?Philippines microdim:countryOfBirth country:ph ;
+                 microdim:sample_type sample_type:prisoners ;
+                 microdim:age ?age ;
+                 microdim:bdec ?bdec ;
+                 microdim:female ?gender ;
+                 microdim:ht_cm ?ht_ph .
+  }
+  UNION
+  {
+    ?Russia microdim:countryOfBirth country:ru ;
+            microdim:sample_type sample_type:prisoners ;
+            microdim:age ?age ;
+            microdim:bdec ?bdec ;
+            microdim:female ?gender ;
+            microdim:ht_cm ?ht_ru .
+  }
+  UNION
+  {
+    ?Australia microdim:countryOfBirth country:au ;
+               microdim:sample_type sample_type:prisoners ;
+               microdim:age ?age ;
+               microdim:bdec ?bdec ;
+               microdim:female ?gender ;
+               microdim:ht_cm ?ht_au .
+  }
+  UNION
+  {
+    ?Austria microdim:countryOfBirth country:at ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_at .
+  }
+  UNION
+  {
+    ?Belgium microdim:countryOfBirth country:be ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_be .
+  }
+  UNION
+  {
+    ?Switzerland microdim:countryOfBirth country:ch ;
+                 microdim:sample_type sample_type:prisoners ;
+                 microdim:age ?age ;
+                 microdim:bdec ?bdec ;
+                 microdim:female ?gender ;
+                 microdim:ht_cm ?ht_ch .
+  }
+  UNION
+  {
+    ?Germany microdim:countryOfBirth country:de ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_de .
+  }
+  UNION
+  {
+    ?Spain microdim:countryOfBirth country:es ;
+           microdim:sample_type sample_type:prisoners ;
+           microdim:age ?age ;
+           microdim:bdec ?bdec ;
+           microdim:female ?gender ;
+           microdim:ht_cm ?ht_es .
+  }
+  UNION
+  {
+    ?France microdim:countryOfBirth country:fr ;
+            microdim:sample_type sample_type:prisoners ;
+            microdim:age ?age ;
+            microdim:bdec ?bdec ;
+            microdim:female ?gender ;
+            microdim:ht_cm ?ht_fr .
+  }
+  UNION
+  {
+    ?Ireland microdim:countryOfBirth country:ie ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_ie .
+  }
+  UNION
+  {
+    ?Italy microdim:countryOfBirth country:it ;
+           microdim:sample_type sample_type:prisoners ;
+           microdim:age ?age ;
+           microdim:bdec ?bdec ;
+           microdim:female ?gender ;
+           microdim:ht_cm ?ht_it .
+  }
+  UNION
+  {
+    ?Montenegro microdim:countryOfBirth country:me ;
+                microdim:sample_type sample_type:prisoners ;
+                microdim:age ?age ;
+                microdim:bdec ?bdec ;
+                microdim:female ?gender ;
+                microdim:ht_cm ?ht_me .
+  }
+  UNION
+  {
+    ?Poland microdim:countryOfBirth country:pl ;
+            microdim:sample_type sample_type:prisoners ;
+            microdim:age ?age ;
+            microdim:bdec ?bdec ;
+            microdim:female ?gender ;
+            microdim:ht_cm ?ht_pl .
+  }
+  UNION
+  {
+    ?Portugal microdim:countryOfBirth country:pt ;
+              microdim:sample_type sample_type:prisoners ;
+              microdim:age ?age ;
+              microdim:bdec ?bdec ;
+              microdim:female ?gender ;
+              microdim:ht_cm ?ht_pt .
+  }
+  UNION
+  {
+    ?Romania microdim:countryOfBirth country:ro ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_ro .
+  }
+  UNION
+  {
+    ?United_Kingdom microdim:countryOfBirth country:uk ;
+                    microdim:sample_type sample_type:prisoners ;
+                    microdim:age ?age ;
+                    microdim:bdec ?bdec ;
+                    microdim:female ?gender ;
+                    microdim:ht_cm ?ht_uk .
+  }
+  UNION
+  {
+    ?Canada microdim:countryOfBirth country:ca ;
+            microdim:sample_type sample_type:prisoners ;
+            microdim:age ?age ;
+            microdim:bdec ?bdec ;
+            microdim:female ?gender ;
+            microdim:ht_cm ?ht_ca .
+  }
+  UNION
+  {
+    ?Costa_Rica microdim:countryOfBirth country:cr ;
+                microdim:sample_type sample_type:prisoners ;
+                microdim:age ?age ;
+                microdim:bdec ?bdec ;
+                microdim:female ?gender ;
+                microdim:ht_cm ?ht_cr .
+  }
+  UNION
+  {
+    ?Cuba microdim:countryOfBirth country:cu ;
+          microdim:sample_type sample_type:prisoners ;
+          microdim:age ?age ;
+          microdim:bdec ?bdec ;
+          microdim:female ?gender ;
+          microdim:ht_cm ?ht_cu .
+  }
+  UNION
+  {
+    ?Dominica microdim:countryOfBirth country:dm ;
+              microdim:sample_type sample_type:prisoners ;
+              microdim:age ?age ;
+              microdim:bdec ?bdec ;
+              microdim:female ?gender ;
+              microdim:ht_cm ?ht_dm .
+  }
+  UNION
+  {
+    ?Dominican_Republic microdim:countryOfBirth country:do ;
+                        microdim:sample_type sample_type:prisoners ;
+                        microdim:age ?age ;
+                        microdim:bdec ?bdec ;
+                        microdim:female ?gender ;
+                        microdim:ht_cm ?ht_do .
+  }
+  UNION
+  {
+    ?Jamaica microdim:countryOfBirth country:jm ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_jm .
+  }
+    UNION
+  {
+    ?Mexico microdim:countryOfBirth country:mx ;
+            microdim:sample_type sample_type:prisoners ;
+            microdim:age ?age ;
+            microdim:bdec ?bdec ;
+            microdim:female ?gender ;
+            microdim:ht_cm ?ht_mx.
+  }
+    UNION
+  {
+    ?Panama microdim:countryOfBirth country:pa ;
+            microdim:sample_type sample_type:prisoners ;
+            microdim:age ?age ;
+            microdim:bdec ?bdec ;
+            microdim:female ?gender ;
+            microdim:ht_cm ?ht_pa .
+  }
+    UNION
+  {
+    ?United_States microdim:countryOfBirth country:us ;
+                   microdim:sample_type sample_type:prisoners ;
+                   microdim:age ?age ;
+                   microdim:bdec ?bdec ;
+                   microdim:female ?gender ;
+                   microdim:ht_cm ?ht_us .
+  }
+  UNION
+  {
+    ?Argentina microdim:countryOfBirth country:ar ;
+               microdim:sample_type sample_type:prisoners ;
+               microdim:age ?age ;
+               microdim:bdec ?bdec ;
+               microdim:female ?gender ;
+               microdim:ht_cm ?ht_ar .
+  }
+  UNION
+  {
+    ?Bolivia microdim:countryOfBirth country:bo ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_bo .
+  }
+  UNION
+  {
+    ?Brazil microdim:countryOfBirth country:br ;
+            microdim:sample_type sample_type:prisoners ;
+            microdim:age ?age ;
+            microdim:bdec ?bdec ;
+            microdim:female ?gender ;
+            microdim:ht_cm ?ht_br .
+  }
+  UNION
+  {
+    ?Chile microdim:countryOfBirth country:cl ;
+           microdim:sample_type sample_type:prisoners ;
+           microdim:age ?age ;
+           microdim:bdec ?bdec ;
+           microdim:female ?gender ;
+           microdim:ht_cm ?ht_cl .
+  }
+  UNION
+  {
+    ?Colombia microdim:countryOfBirth country:co ;
+              microdim:sample_type sample_type:prisoners ;
+              microdim:age ?age ;
+              microdim:bdec ?bdec ;
+              microdim:female ?gender ;
+              microdim:ht_cm ?ht_co .
+  }
+  UNION
+  {
+    ?Ecuador microdim:countryOfBirth country:ec ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_ec .
+  }
+  UNION
+  {
+    ?Martinique microdim:countryOfBirth country:mq ;
+                microdim:sample_type sample_type:prisoners ;
+                microdim:age ?age ;
+                microdim:bdec ?bdec ;
+                microdim:female ?gender ;
+                microdim:ht_cm ?ht_mq .
+  }
+  UNION
+  {
+    ?Peru microdim:countryOfBirth country:pe ;
+          microdim:sample_type sample_type:prisoners ;
+          microdim:age ?age ;
+          microdim:bdec ?bdec ;
+          microdim:female ?gender ;
+          microdim:ht_cm ?ht_pe .
+  }
+  UNION
+  {
+    ?Paraguay microdim:countryOfBirth country:py ;
+              microdim:sample_type sample_type:prisoners ;
+              microdim:age ?age ;
+              microdim:bdec ?bdec ;
+              microdim:female ?gender ;
+              microdim:ht_cm ?ht_py .
+  }
+  UNION
+  {
+    ?Uraguay microdim:countryOfBirth country:uy ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:bdec ?bdec ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht_uy .
+  }
+  UNION
+  {
+    ?Venezuela microdim:countryOfBirth country:ve ;
+               microdim:sample_type sample_type:prisoners ;
+               microdim:age ?age ;
+               microdim:bdec ?bdec ;
+               microdim:female ?gender ;
+               microdim:ht_cm ?ht_ve .
+  }
+  FILTER(?age >= 19 && ?age <= 55)
+  FILTER(?gender = "0")
+}
+
+ORDER BY ASC (?bdec)

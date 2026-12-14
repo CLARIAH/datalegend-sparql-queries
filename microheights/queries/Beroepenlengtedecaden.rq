@@ -1,0 +1,25 @@
+#+ summary: Beroepenlengtedecaden
+#+ description: Beroepenlengtedecaden
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:GordijnF
+# druid-url: https://druid.datalegend.net/GordijnF/-/queries/Beroepenlengtedecaden/3
+# druid-dataset: dataLegend/microHeights
+# druid-version: 3
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2026-01-14T11:34:42.954Z
+# druid-story: GordijnF/Opdracht2Datamanagement
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?bdec ?occupation(COUNT(?ht) AS ?ht_n)(AVG(?ht) AS ?avg_height)
+WHERE {
+  ?s microdim:bdec ?bdec .
+  ?s microdim:ht_cm ?ht .
+  ?s microdim:countryOfMeasurement ?countryofmeasurement .
+  ?s microdim:occupation ?occupation .
+  FILTER(?countryofmeasurement= <https://iisg.amsterdam/microheights/code/country/Portugal>)
+  VALUES ?bdec {"1850"^^<http://www.w3.org/2001/XMLSchema#gYear> "1890"^^<http://www.w3.org/2001/XMLSchema#gYear>}
+}
+GROUP BY ?bdec ?occupation ORDER BY ?bdec ?avg_height

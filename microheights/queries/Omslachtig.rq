@@ -1,0 +1,24 @@
+#+ summary: Omslachtig
+#+ description: Omslachtig
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:GordijnF
+# druid-url: https://druid.datalegend.net/GordijnF/-/queries/Omslachtig/3
+# druid-dataset: dataLegend/microHeights
+# druid-version: 3
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?bdec ?occupation(COUNT(?ht) AS ?ht_n)(AVG(?ht) AS ?avg_height)
+WHERE {
+  ?s microdim:bdec ?bdec .
+  ?s microdim:ht_cm ?ht .
+  ?s microdim:countryOfMeasurement ?countryofmeasurement .
+  ?s microdim:occupation ?occupation .
+  FILTER(?countryofmeasurement= <https://iisg.amsterdam/microheights/code/country/Portugal>)
+  VALUES ?bdec {"1850"^^<http://www.w3.org/2001/XMLSchema#gYear> "1851"^^<http://www.w3.org/2001/XMLSchema#gYear> "1852"^^<http://www.w3.org/2001/XMLSchema#gYear> "1853"^^<http://www.w3.org/2001/XMLSchema#gYear> "1854"^^<http://www.w3.org/2001/XMLSchema#gYear> "1855"^^<http://www.w3.org/2001/XMLSchema#gYear> "1856"^^<http://www.w3.org/2001/XMLSchema#gYear> "1857"^^<http://www.w3.org/2001/XMLSchema#gYear> "1858"^^<http://www.w3.org/2001/XMLSchema#gYear> "1859"^^<http://www.w3.org/2001/XMLSchema#gYear> "1860"^^<http://www.w3.org/2001/XMLSchema#gYear> "1861"^^<http://www.w3.org/2001/XMLSchema#gYear> "1890"^^<http://www.w3.org/2001/XMLSchema#gYear> "1891"^^<http://www.w3.org/2001/XMLSchema#gYear> "1892"^^<http://www.w3.org/2001/XMLSchema#gYear> "1893"^^<http://www.w3.org/2001/XMLSchema#gYear> "1894"^^<http://www.w3.org/2001/XMLSchema#gYear> "1895"^^<http://www.w3.org/2001/XMLSchema#gYear> "1896"^^<http://www.w3.org/2001/XMLSchema#gYear> "1897"^^<http://www.w3.org/2001/XMLSchema#gYear> "1898"^^<http://www.w3.org/2001/XMLSchema#gYear> "1899"^^<http://www.w3.org/2001/XMLSchema#gYear> "1900"^^<http://www.w3.org/2001/XMLSchema#gYear> "1901"^^<http://www.w3.org/2001/XMLSchema#gYear>}
+}
+GROUP BY ?bdec ?occupation ORDER BY ?bdec

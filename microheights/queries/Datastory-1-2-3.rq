@@ -1,0 +1,32 @@
+#+ summary: Datastory-1-2-3
+#+ description: Data evaluation of the average height of all measurements of prisoner samples, per country of measurement, ordered by the decade of birth, for the nineteenth-century.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RaaijmakersW
+# druid-url: https://druid.datalegend.net/RaaijmakersW/-/queries/Datastory-1-2-3/2
+# druid-dataset: dataLegend/microHeights
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX bif: <http://www.openlinksw.com/schemas/bif#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sample_type: <https://iisg.amsterdam/microheights/code/sample_type/>
+PREFIX country: <https://iisg.amsterdam/microheights/code/country/>
+ 
+SELECT ?Country (COUNT(?ht) AS ?N) (AVG(?ht) AS ?Height_avg) (MIN(?ht) AS ?Height_min) (MAX(?ht) AS ?Height_max)
+
+WHERE
+{
+  ?prisoners microdim:countryOfMeasurement ?country_link ;
+             microdim:sample_type sample_type:prisoners ;
+             microdim:age ?age ;
+             microdim:female ?gender ;
+             microdim:ht_cm ?ht.
+VALUES ?country_link {country:Australia country:Czech_Republic country:Peru country:United_Kingdom country:United_States}
+BIND(STR(STRAFTER(STR(?country_link), 'https://iisg.amsterdam/microheights/code/country/')) as ?Country)
+FILTER(?age >= 19 && ?age <= 55)
+FILTER(?gender = "0")
+}
+ORDER BY ASC (?country_link)

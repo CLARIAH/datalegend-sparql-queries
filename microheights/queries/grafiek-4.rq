@@ -1,0 +1,34 @@
+#+ summary: grafiek-4
+#+ description: grafiek-4
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:VriesS
+# druid-url: https://druid.datalegend.net/VriesS/-/queries/grafiek-4/4
+# druid-dataset: dataLegend/microHeights
+# druid-version: 4
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sample_type: <https://iisg.amsterdam/microheights/code/sample_type/>
+
+
+ 
+SELECT ?dataset ?sample_type  ?bdec (AVG(?ht_cm) as ?avg_height)
+
+
+WHERE {
+  	   ?s microdim:bdec ?bdec .
+  		?s microdim:sample_type ?sample_type . #schijnbaar heeft elke dataset een sampletype en de prisoners datasets hebben als sample_type 'prisoner'
+      ?s microdim:ht_cm ?ht_cm .
+  	   ?s microdim:age ?age .
+   
+  
+ BIND(microdim:dataset(?bdec) AS ?bdecs)
+
+FILTER(?age > 19 && ?age < 55)
+    }

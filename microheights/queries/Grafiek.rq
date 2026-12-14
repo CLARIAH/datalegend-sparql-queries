@@ -1,0 +1,24 @@
+#+ summary: Grafiek
+#+ description: Grafiek
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:GordijnF
+# druid-url: https://druid.datalegend.net/GordijnF/-/queries/Grafiek/4
+# druid-dataset: dataLegend/microHeights
+# druid-version: 4
+# druid-access: public
+# druid-visualisation: Charts
+# druid-updated: 2026-01-19T08:36:24.112Z
+# druid-story: GordijnF/Opdracht2Datamanagement
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?byear (AVG(?ht) as ?avg_height)
+WHERE {
+  ?s microdim:byear ?byear .
+  ?s microdim:ht_cm ?ht .
+  ?s microdim:countryOfMeasurement ?countryofmeasurement .
+  FILTER(?countryofmeasurement= <https://iisg.amsterdam/microheights/code/country/Portugal>)
+}
+GROUP BY ?byear
+ORDER BY ?byear

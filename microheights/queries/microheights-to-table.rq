@@ -1,0 +1,25 @@
+#+ summary: microheights-to-table
+#+ description: This query tries to return the individuals from the MicroHeights dataset in a tabular format.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/microheights-to-table/16
+# druid-dataset: dataLegend/microHeights
+# druid-version: 16
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+prefix microheights: <https://iisg.amsterdam/microheights/>
+
+select ?individual ?variable  ?obs {
+  {
+    select distinct ?individual {
+      ?individual a microheights:individual.
+    }
+   # order by ?individual
+   # limit 10000
+  }
+  ?individual ?variable ?obs.
+}
+group by ?individual ?variable
+order by ?individual ?variable

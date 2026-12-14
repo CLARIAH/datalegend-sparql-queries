@@ -1,0 +1,79 @@
+#+ summary: Datastory-1-3
+#+ description: Average height of all men, between the ages of 19 and 55, of prisoner samples (cleanest data), grouped per continent, ordered by the decade of birth, for the nineteenth-century.
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RaaijmakersW
+# druid-url: https://druid.datalegend.net/RaaijmakersW/-/queries/Datastory-1-3/11
+# druid-dataset: dataLegend/microHeights
+# druid-version: 11
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX country: <https://iisg.amsterdam/microheights/code/country/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX sample_type: <https://iisg.amsterdam/microheights/code/sample_type/>
+ 
+SELECT ?bdec (AVG(?ht_asia) as ?Asia) (AVG(?ht_australia) as ?Australia) (AVG(?ht_europe) as ?Europe) (AVG(?ht_n_america) as ?North_America) (AVG(?ht_s_america) as ?South_America)
+
+WHERE
+{
+  {
+    ?asia microdim:ht_cm ?ht_asia ;
+          microdim:age ?age ;
+          microdim:bdec ?bdec ;
+          microdim:countryOfBirth ?country ;
+          microdim:female ?gender ;
+          microdim:sample_type ?sample_type .
+          VALUES ?country {country:cn country:in country:ir country:lb country:ph country:ru}
+  }
+  
+    UNION
+  {
+    ?australia microdim:ht_cm ?ht_australia ;
+               microdim:age ?age ;
+               microdim:bdec ?bdec ;
+               microdim:countryOfBirth ?australia_country ;
+               microdim:female ?gender ;
+               microdim:sample_type ?sample_type .
+               VALUES ?australia_country {country:au}
+  }
+  
+  UNION
+  {
+    ?europe microdim:ht_cm ?ht_europe ;
+            microdim:age ?age ;
+            microdim:bdec ?bdec ;
+            microdim:countryOfBirth ?europe_country ;
+            microdim:female ?gender ;
+            microdim:sample_type ?sample_type .
+            VALUES ?europe_country {country:at country:be country:ch country:de country:es country:fr country:ie country:it country:me country:pl country:pt country:ro country:uk}
+  }
+  
+  UNION
+  {
+    ?n_america microdim:ht_cm ?ht_n_america ;
+               microdim:age ?age ;
+               microdim:bdec ?bdec ;
+               microdim:countryOfBirth ?n_america_country ;
+               microdim:female ?gender ;
+               microdim:sample_type ?sample_type .
+               VALUES ?n_america_country {country:ca country:cr country:cu country:dm country:do country:jm country:mx country:pa country:us}
+  }
+  
+  UNION
+  {
+    ?s_america microdim:ht_cm ?ht_s_america ;
+               microdim:age ?age ;
+               microdim:bdec ?bdec ;
+               microdim:countryOfBirth ?s_america_country ;
+               microdim:female ?gender ;
+               microdim:sample_type ?sample_type .
+               VALUES ?s_america_country {country:ar country:bo country:br country:cl country:co country:ec country:mq country:pe country:py country:uy country:ve}
+  }
+    
+  FILTER(?sample_type = sample_type:prisoners)
+  FILTER(?age >= 19 && ?age <= 55)
+  FILTER(?gender = "0")
+}
+
+ORDER BY ASC (?bdec)

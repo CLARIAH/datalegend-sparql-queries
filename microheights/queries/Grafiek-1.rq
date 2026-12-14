@@ -1,0 +1,35 @@
+#+ summary: Grafiek-1
+#+ description: Grafiek-1
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RaaijmakersW
+# druid-url: https://druid.datalegend.net/RaaijmakersW/-/queries/Grafiek-1/22
+# druid-dataset: dataLegend/microHeights
+# druid-version: 22
+# druid-access: public
+# druid-visualisation: pivot
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+
+SELECT ?dataset
+       ?bdec
+	   (AVG(?ht_cm) as ?avg_height)
+
+
+WHERE {
+       ?s microdim:dataset ?dataset .
+  	   ?s microdim:bdec ?bdec .
+       ?s microdim:ht_cm ?ht_cm .
+  	   ?s microdim:age ?age .
+
+
+FILTER(?age > 19 && ?age < 55)
+    }
+
+
+ORDER BY ASC (?bdec)

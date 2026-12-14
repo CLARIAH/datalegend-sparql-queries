@@ -1,0 +1,45 @@
+#+ summary: Datastory-3-2
+#+ description: Datastory-3-2
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/microHeights/sparql
+#+ tags:
+#+   - druid:RaaijmakersW
+# druid-url: https://druid.datalegend.net/RaaijmakersW/-/queries/Datastory-3-2/6
+# druid-dataset: dataLegend/microHeights
+# druid-version: 6
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX hisco: <https://iisg.amsterdam/resource/hisco/>
+PREFIX microdim: <https://iisg.amsterdam/microheights/dimension/>
+PREFIX microheights: <https://iisg.amsterdam/microheights/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+
+SELECT distinct ?dataset ?byear ?hisco_code ?hisco_link ?ht_cm ?occ_title ?occupationParents ?source
+
+WHERE {
+  {
+    ?indiv microdim:dataset ?dataset . # direct the ?dataset to the microdim: directory.
+    ?indiv microdim:byear ?byear . # direct the ?byear to the microdim: directory.
+    ?indiv microdim:ht_cm ?ht_cm . # direct the ?ht_cm to the microdim: directory.
+    ?indiv microdim:occupationParents ?occupationParents # direct the ?occupationParents to the microdim: directory.
+  }
+  
+  UNION {
+    ?occupations rdf:type schema:Occupation ; # create an calculable variable, to we use to store all known ocupations within schema:.
+                 schema:name ?occ_title ; # retrieve the occupation title of this occupation, and store it to our calculable variable.
+                 prov:wasDerivedFrom ?source . # retrieve the source of the occupation.
+    ?occupations schema:occupationalCategory ?hisco_link . # retrieve the hisco link dor the occupations.
+    ?hisco_link  rdf:type hisco:MicroGroup; # specify which hisco link we would like to address.
+                 schema:codeValue ?hisco_code . # retrieve the hisco code of the designated hisco link.
+  }
+
+  ?occupationParents a ?occ_title # unify the occupational title form rdfs: and the parental occupations from our dataset.
+  
+  FILTER(?dataset = microheights:__we_de_1800_consc_2000_baten_tcft.dta.csv) # only retrieve information from our dataset.
+  FILTER(LANG(?occ_title)="de") # select all hisco occupations in German, as our dataset is German.
+}
+
+ORDER BY ASC (?byear)
