@@ -1,0 +1,5 @@
+file,druid_url,title,versions,created,updated,result_rows,visualisation,description
+queries/cities-map-1600.rq,https://druid.datalegend.net/dataLegend/-/queries/cities-map-1600/5,cities-map-1600,5,2020-02-25,2022-09-25,,geo,Map of European cities with more than 5 (thousand) inhabitants in 1600; no longer runs (bif:log)
+queries/cities-map-1600-portable.rq,,cities-map-1600 (portable),,2026-12-14,2026-12-14,588,geo,Same query without the bif:log colour scale; result in results/cities-map-1600.csv
+queries/cities-map-1650.rq,https://druid.datalegend.net/dataLegend/-/queries/cities-map-1650/7,cities-map-1650,7,2020-02-25,2022-09-25,,geo,Map of European cities with more than 10 (thousand) inhabitants in 1650; no longer runs (bif:log)
+queries/cities-map-1650-portable.rq,,cities-map-1650 (portable),,2026-12-14,2026-12-14,256,geo,Same query without the bif:log colour scale; result in results/cities-map-1650.csv
