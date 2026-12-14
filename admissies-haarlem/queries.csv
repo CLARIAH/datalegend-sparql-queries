@@ -1,0 +1,9 @@
+file,druid_url,title,versions,created,updated,result_rows,visualisation,description
+queries/originassharepop.rq,https://druid.datalegend.net/dataLegend/-/queries/originassharepop/1,originassharepop,1,2019-03-29,2022-09-25,,geo,does not run: bif prefix (bif:st_within)
+queries/migrantcountbysex.rq,https://druid.datalegend.net/dataLegend/-/queries/migrantcountbysex/3,migrantcountbysex,3,2019-04-02,2022-09-25,,gchart,does not run: aggregation
+queries/malehisclasscount.rq,https://druid.datalegend.net/dataLegend/-/queries/malehisclasscount/5,malehisclasscount,5,2019-04-02,2022-09-25,,gchart,does not run: aggregation
+queries/origincountwithtooltip.rq,https://druid.datalegend.net/dataLegend/-/queries/origincountwithtooltip/1,origincountwithtooltip,1,2019-04-02,2022-09-25,,geo,does not run: bif prefix (bif:log)
+queries/comparedistances.rq,https://druid.datalegend.net/dataLegend/-/queries/comparedistances/2,comparedistances,2,2019-04-02,2022-09-25,,table,"does not run: bif:st_point, bif:st_distance"
+queries/originassharepopulation.rq,https://druid.datalegend.net/dataLegend/-/queries/originassharepopulation/6,originassharepopulation,6,2019-04-02,2022-09-25,,table,does not run: aggregation; also bif:st_within
+queries/migrantsbymintregion.rq,https://druid.datalegend.net/dataLegend/-/queries/migrantsbymintregion/2,migrantsbymintregion,2,2019-04-03,2022-09-25,,table,does not run: bif prefix (bif:st_intersects)
+queries/migrants-by-mint-region-workaround.rq,https://druid.datalegend.net/dataLegend/-/queries/migrants-by-mint-region-workaround/4,migrants-by-mint-region-workaround,4,2019-04-03,2022-09-25,,geo,"does not run: bif prefix (bif:log, bif:st_intersects)"

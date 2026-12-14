@@ -1,0 +1,30 @@
+#+ summary: migrantcountbysex
+#+ description: migrantcountbysex
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Admissies-Haarlem/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/migrantcountbysex/3
+# druid-dataset: dataLegend/Admissies-Haarlem
+# druid-version: 3
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix admis: <https://iisg.amsterdam/Admissieregisters_Haarlem/vocab/>
+PREFIX sex: <https://iisg.amsterdam/Admissieregisters_Haarlem/code/Sex_principal/>
+
+SELECT  ?origin_label (count(?male) as ?count_male) (count(?female) as ?count_female) WHERE {
+ { ?male admis:Origin ?origin .
+  ?male admis:Sex_principal sex:male .
+  }
+  UNION{
+  ?female admis:Origin ?origin .
+  ?female admis:Sex_principal sex:female .
+ 
+  }
+  
+  BIND((STRAFTER(STR(?origin), "https://iisg.amsterdam/Admissieregisters_Haarlem/code/Origin/")) as ?origin_label)
+  
+} ORDER BY DESC (?count_male)
+LIMIT 20

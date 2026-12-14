@@ -1,0 +1,46 @@
+#+ summary: originassharepopulation
+#+ description: originassharepopulation
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Admissies-Haarlem/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/originassharepopulation/6
+# druid-dataset: dataLegend/Admissies-Haarlem
+# druid-version: 6
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+prefix admis: <https://iisg.amsterdam/Admissieregisters_Haarlem/vocab/>
+prefix geo: <http://www.opengis.net/ont/geosparql#>
+prefix siemvoc: <https://iisg.amsterdam/siem/vocab/>
+PREFIX sex: <https://iisg.amsterdam/Admissieregisters_Haarlem/code/Sex_principal/>
+PREFIX bif: <http://www.openlinksw.com/schemas/bif#>
+
+select ?origin ?urban_population ?n_migrants ?share WHERE {
+  # get inhabitants and coords for all cities > 1k in 1750
+  {
+    SELECT ?city ?urban_population ?siemcitycoords  WHERE {
+      ?sub siemvoc:city ?city .
+      ?sub siemvoc:year ?year .
+      ?sub siemvoc:inhab ?urban_population .
+      FILTER(?year = "1750-01-01"^^xsd:gYear && ?urban_population > 1) .
+      ?city geo:hasGeometry / geo:asWKT ?siemcitycoords .
+      
+    }
+  }
+  # count migrants by place of origin with coords
+  {
+    select ?origin ?origincoords (count(?origin) as ?n_migrants) {
+      ?s admis:Origin ?origin .
+      ?origin geo:hasGeometry / geo:asWKT ?origincoords .
+    }
+        }
+  # keep only if origin_coords are within 5 km of city
+  filter(bif:st_within(?siemcitycoords, ?origincoords, 5))
+  bind(xsd:float((xsd:double(?n_migrants)) / (xsd:double(?urban_population))/10) as ?share)
+  
+ FILTER(?origin != <https://iisg.amsterdam/Admissieregisters_Haarlem/code/Origin/Parijs>)
+ 
+  
+}
+order by desc(?share)

@@ -1,0 +1,40 @@
+#+ summary: migrantsbymintregion
+#+ description: migrantsbymintregion
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Admissies-Haarlem/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/migrantsbymintregion/2
+# druid-dataset: dataLegend/Admissies-Haarlem
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix admis: <https://iisg.amsterdam/Admissieregisters_Haarlem/vocab/>
+prefix geo: <http://www.opengis.net/ont/geosparql#>
+prefix mint: <https://iisg.amsterdam/vocab/>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?region ?borders (count(?origin) as ?n) WHERE {
+    {
+    select ?origin_coords ?origin {
+      ?s admis:Origin ?origin .
+      ?origin geo:hasGeometry / geo:asWKT ?origin_coords .
+    }
+  }
+  {
+    SELECT ?region ?borders WHERE {
+      ?region a mint:Authority .
+      ?region geo:hasGeometry ?geo .
+      ?geo mint:end ?end .
+      ?geo mint:begin ?begin .
+      filter(?end > "1750"^^xsd:gYear && ?begin < "1750"^^xsd:gYear)
+      ?geo geo:asWKT ?borders .
+  }
+  }
+  filter(bif:st_intersects(?origin_coords, ?borders)).
+} 
+#group by ?region ?borders
+order by desc(?n)
+limit 40
