@@ -1,0 +1,33 @@
+#+ summary: catasto-contado
+#+ description: catasto-contado
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Catasto/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/catasto-contado/2
+# druid-dataset: dataLegend/Catasto
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2026-12-13T16:01:13.556Z
+prefix catasto: <https://iisg.amsterdam/catasto/>
+prefix catastoregion: <https://iisg.amsterdam/catasto/code/NUMSER/>
+prefix dimension: <https://iisg.amsterdam/catasto/dimension/>
+# Fixed 2026-12 for Druid's current engine: explicit GROUP BY, inner variables renamed.
+select
+  (str(?age0) as ?age)
+  (count(distinct ?florence0) as ?florence)
+  (count(distinct ?contado0) as ?contado)
+{
+  {
+    ?florence0 a catasto:individual;
+      dimension:age ?age0;
+      dimension:inHousehold/dimension:NUMSER catastoregion:1.
+  } union {
+    ?contado0 a catasto:individual;
+      dimension:age ?age0;
+      dimension:inHousehold/dimension:NUMSER catastoregion:6.
+  }
+  filter(?age0 > 22)
+}
+group by ?age0
+order by ?age0

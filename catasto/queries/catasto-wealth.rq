@@ -1,0 +1,26 @@
+#+ summary: catasto-wealth
+#+ description: catasto-wealth
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Catasto/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/catasto-wealth/2
+# druid-dataset: dataLegend/Catasto
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: Charts
+# druid-updated: 2026-02-02T11:03:56.705Z
+prefix catasto: <https://iisg.amsterdam/catasto/>
+prefix dimension: <https://iisg.amsterdam/catasto/dimension/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+# TODO: What is the unit of debth and wealth?
+select ?regionlabel (avg(?wealth) as ?averageWealth) (avg(?debt) as ?averageDebt) {
+  ?household a catasto:household;
+    # TODO: IRI strategy
+    dimension:DEDUCT ?debt;
+  	dimension:METIER ?occupation;
+    dimension:NUMSER/skos:prefLabel ?regionlabel;
+    dimension:TOTAL ?wealth;
+    dimension:householdMember ?householdMember.
+}
+GROUP BY ?regionlabel
+order by desc(?averageWealth)

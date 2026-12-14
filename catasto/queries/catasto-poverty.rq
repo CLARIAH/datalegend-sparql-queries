@@ -1,0 +1,36 @@
+#+ summary: catasto-poverty
+#+ description: catasto-poverty
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Catasto/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/catasto-poverty/2
+# druid-dataset: dataLegend/Catasto
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: Table
+# druid-updated: 2026-02-02T11:04:32.546Z
+prefix catasto: <https://iisg.amsterdam/catasto/>
+prefix dimension: <https://iisg.amsterdam/catasto/dimension/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+select
+  ?region
+  (replace(str(?numberOfHouseholds0),'[0-9](?=(?:[0-9]{3})+(?![0-9]))','$0,') as ?numberOfHouseholds)
+  (replace(str(?numberOfPoorHouseholds0),'[0-9](?=(?:[0-9]{3})+(?![0-9]))','$0,') as ?numberOfPoorHouseholds)
+  (concat(replace(strbefore(str(?perc),'.'),'[0-9](?=(?:[0-9]{3})+(?![0-9]))','$0,'),'.',if(strlen(strafter(str(?perc),'.'))<=2,strafter(str(?perc),'.'),substr(strafter(str(?perc),'.'),1,2)),' %') as ?percentageOfPoorHouseholds)
+{
+  select
+    ?region
+    (count(*) as ?numberOfHouseholds0)
+    (sum(?isPoor) as ?numberOfPoorHouseholds0)
+    (?numberOfPoorHouseholds0 * 1.0e2 / ?numberOfHouseholds0 as ?perc)
+  {
+    ?household a catasto:household;
+      dimension:NUMSER/skos:prefLabel ?regionlabel;
+      dimension:TOTAL ?assets;
+      dimension:householdMember [].
+    bind(if(regex(?regionlabel,"Contado"),"Rural","Cities and villages") as ?region)
+    bind(if(?assets=0,1,0) as ?isPoor)
+  }
+  GROUP BY ?region
+  order by ?region
+}

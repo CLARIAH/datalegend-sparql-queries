@@ -1,0 +1,10 @@
+file,druid_url,title,versions,created,updated,result_rows,visualisation,description
+queries/catasto-statistics.rq,https://druid.datalegend.net/dataLegend/-/queries/catasto-statistics/2,catasto-statistics,2,2020-10-12,2026-12-13,1,table,used in the Druid data story
+queries/catasto-occupation.rq,https://druid.datalegend.net/dataLegend/-/queries/catasto-occupation/1,catasto-occupation,1,2020-10-12,2026-01-15,10,table,used in the Druid data story
+queries/catasto-wealth.rq,https://druid.datalegend.net/dataLegend/-/queries/catasto-wealth/2,catasto-wealth,2,2020-10-12,2026-02-02,24,charts,used in the Druid data story
+queries/rich-coded.rq,https://druid.datalegend.net/dataLegend/-/queries/rich-coded/1,rich-coded,1,2020-10-12,2026-01-15,4,table,used in the Druid data story
+queries/catasto-poverty.rq,https://druid.datalegend.net/dataLegend/-/queries/catasto-poverty/2,catasto-poverty,2,2020-10-12,2026-02-02,2,table,used in the Druid data story
+queries/catasto-contado.rq,https://druid.datalegend.net/dataLegend/-/queries/catasto-contado/2,catasto-contado,2,2020-10-12,2026-12-13,73,gchart,used in the Druid data story
+queries/catasto-household-size.rq,https://druid.datalegend.net/dataLegend/-/queries/catasto-household-size/2,catasto-household-size,2,2020-10-12,2026-12-13,15,gchart,used in the Druid data story
+queries/catasto-occupations.rq,https://druid.datalegend.net/dataLegend/-/queries/catasto-occupations/2,catasto-occupations,2,2020-10-12,2026-12-13,10,table,used in the Druid data story
+queries/householdsize-wealth.rq,https://druid.datalegend.net/dataLegend/-/queries/householdsize-wealth/1,householdsize-wealth,1,2019-11-29,2022-09-25,,gchart,"not in a story; invalid SPARQL, no result"

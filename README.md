@@ -22,6 +22,7 @@ One folder per dataset:
 | [`amsterdam-dialect/`](amsterdam-dialect/) | rlzijdeman/AmsterdamDialect | 1 |
 | [`atm-clariah-demo/`](atm-clariah-demo/) | ATM-DEMO/ATM-CLARIAH-DEMO | 11 |
 | [`baghdad-to-london/`](baghdad-to-london/) | dataLegend/Baghdad-to-London | 2 |
+| [`catasto/`](catasto/) | dataLegend/Catasto | 9 |
 
 Each folder holds:
 

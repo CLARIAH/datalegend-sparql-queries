@@ -1,0 +1,42 @@
+#+ summary: catasto-household-size
+#+ description: catasto-household-size
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Catasto/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/catasto-household-size/2
+# druid-dataset: dataLegend/Catasto
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2026-12-13T16:01:13.702Z
+prefix dimension: <https://iisg.amsterdam/catasto/dimension/>
+prefix region: <https://iisg.amsterdam/catasto/code/NUMSER/>
+# Fixed 2026-12 for Druid's current engine: explicit GROUP BY, inner variables renamed.
+select
+  (str(?householdSize0) as ?householdSize)
+  (avg(?wealth0) as ?wealth)
+  (avg(?debt0) as ?debt)
+  (avg(?pubcred + ?privcred) as ?investment)
+  (count(*) as ?evidence)
+{
+  select
+    ?household
+    (count(?householdMember) as ?householdSize0)
+    ?wealth0
+    ?debt0
+    ?pubcred
+    ?privcred
+  {
+    ?household
+      dimension:CREANCE ?pubcred;
+      dimension:CREDPUB ?privcred;
+      dimension:DEDUCT ?debt0;
+      dimension:NUMSER region:1;
+      dimension:TOTAL ?wealth0;
+      dimension:householdMember ?householdMember.
+  }
+  group by ?household ?wealth0 ?debt0 ?pubcred ?privcred
+}
+group by ?householdSize0
+order by ?householdSize0
+limit 15 # to filter out household sizes where N < 100

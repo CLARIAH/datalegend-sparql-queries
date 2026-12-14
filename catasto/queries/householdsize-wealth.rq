@@ -1,0 +1,33 @@
+#+ summary: householdsize-wealth
+#+ description: householdsize-wealth
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Catasto/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/householdsize-wealth/1
+# druid-dataset: dataLegend/Catasto
+# druid-version: 1
+# druid-access: public
+# druid-visualisation: gchart
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX catastodim: <https://iisg.amsterdam/catasto/dimension/>
+PREFIX catasto: <https://iisg.amsterdam/catasto/>
+PREFIX relationcode: <https://iisg.amsterdam/catasto/code/relationToHead/>
+
+SELECT ?householdsize  (avg(?wealth) as ?avg_wealth) (avg(?debt) as ?avg_debt) (avg(?pubcred + ?privcred) as ?avg_investments) 
+WHERE { SELECT  (count(?members) as ?householdsize) ?wealth ?sub ?debt ?pubcred ?privcred
+
+WHERE {
+ 
+?sub catastodim:householdMember ?members ;
+     catastodim:TOTAL ?wealth ;
+     catastodim:DEDUCT ?debt ;
+     catastodim:CREANCE ?pubcred ;
+     catastodim:CREDPUB ?privcred .
+}
+}
+  
+ORDER BY  ASC(?householdsize)
+LIMIT 10 # to filter out household sizes with N < 100

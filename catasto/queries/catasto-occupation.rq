@@ -1,0 +1,30 @@
+#+ summary: catasto-occupation
+#+ description: catasto-occupation
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Catasto/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/catasto-occupation/1
+# druid-dataset: dataLegend/Catasto
+# druid-version: 1
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2026-01-15T09:58:59.680Z
+prefix catasto: <https://iisg.amsterdam/catasto/>
+prefix dimension: <https://iisg.amsterdam/catasto/dimension/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+select
+  (replace(str(?assets0),'[0-9](?=(?:[0-9]{3})+(?![0-9]))','$0,') as ?assets)
+  (str(?occupationlabel0) as ?occupationLabel)
+  # TODO: Familyname is currently sotred in all caps.
+  # Capitalize the family name.
+  (concat(ucase(substr(?familyname0, 1, 1)), lcase(substr(?familyname0, 2))) as ?familyname)
+{
+  ?household a catasto:household;
+    dimension:METIER ?occupation;
+    dimension:NOMFAM ?familyname0;
+    dimension:NUMSER/skos:prefLabel ?regionlabel;
+    dimension:TOTAL ?assets0.
+  ?occupation skos:altLabel ?occupationlabel0.
+} 
+order by desc(?assets0)
+limit 10

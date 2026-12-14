@@ -1,0 +1,34 @@
+#+ summary: catasto-statistics
+#+ description: catasto-statistics
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Catasto/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/catasto-statistics/2
+# druid-dataset: dataLegend/Catasto
+# druid-version: 2
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2026-12-13T16:01:13.404Z
+prefix b2l: <https://iisg.amsterdam/B2L/vocab/>
+prefix catasto: <https://iisg.amsterdam/catasto/>
+prefix dimension: <https://iisg.amsterdam/catasto/dimension/>
+prefix city: <https://iisg.amsterdam/B2L/code/city/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+# Fixed 2026-12 for Druid's current engine: ?cityPop is sampled, so ?population is bound once.
+select
+  (replace(str(count(distinct ?household)),'[0-9](?=(?:[0-9]{3})+(?![0-9]))','$0,') as ?numberOfHouseholds)
+  (replace(str(count(?householdMember)),'[0-9](?=(?:[0-9]{3})+(?![0-9]))','$0,') as ?numberOfInhabitants)
+  # TODO: Multiplication by 1K currently requires external knowledge.
+  (replace(str(sample(?cityPop) * 1000),'[0-9](?=(?:[0-9]{3})+(?![0-9]))','$0,') as ?population)
+{
+  ?household a catasto:household;
+ 	dimension:NUMSER/skos:prefLabel ?regionlabel;
+ 	dimension:householdMember ?householdMember.
+  ?city b2l:city city:Firenze;
+    # TODO: date i.o. year format.
+ 	b2l:year "1400-01-01"^^xsd:gYear;
+ 	b2l:citypop_le5 ?cityPop.
+  # TODO: Filtering for identifiers is less error prone.
+  filter(regex(?regionlabel, "Fi") && !regex(?regionlabel, "C"))
+}

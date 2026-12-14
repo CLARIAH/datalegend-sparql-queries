@@ -1,0 +1,31 @@
+#+ summary: rich-coded
+#+ description: rich-coded
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Catasto/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/rich-coded/1
+# druid-dataset: dataLegend/Catasto
+# druid-version: 1
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2026-01-15T09:59:15.695Z
+prefix catasto: <https://iisg.amsterdam/catasto/>
+prefix dimension: <https://iisg.amsterdam/catasto/dimension/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+select
+  ?region
+  ?richCoded
+  (replace(str(count(?rich)),'[0-9](?=(?:[0-9]{3})+(?![0-9]))','$0,') as ?numberOfWealthyHouseholds)
+{
+  ?household a catasto:household;
+    dimension:NUMSER/skos:prefLabel ?regionlabel;
+    dimension:TOTAL ?wealth.
+  # TODO: Rich is defined in the query, not in the model.
+  bind(?wealth > 5000 as ?rich)
+  bind(if(?rich, "extremely rich", "others") as ?richCoded)
+  # TODO: Regex is used as a proxy fpr locality containment.
+  bind(if(regex(?regionlabel, "Firenze"), "City of Florence", "Outside city of Florence") as ?region)
+}
+group by ?region ?richCoded
+order by ?region ?richCoded
