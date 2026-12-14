@@ -8,7 +8,8 @@ Ivo Zandhuis, and `elitedensity-per-district-1884` versions by Ivo Zandhuis,
 Richard Zijdeman, RubenS and a removed user.
 
 They cover the dialect lexicon (entries, a word search, audio samples),
-persons from the population register sample with address and HISCAM score,
+persons from Boudien de Vries's data (*Electoraat en elite*) with address and
+HISCAM score,
 HISCO and HISCAM codes, HISGIS location points, Adamlink districts, images in
 the Amsterdam City Archives image bank linked to a location, and elite density
 per district in 1884.
