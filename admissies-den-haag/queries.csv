@@ -1,0 +1,3 @@
+file,druid_url,title,versions,created,updated,result_rows,visualisation,description
+queries/hisclass-count.rq,https://druid.datalegend.net/dataLegend/-/queries/hisclass-count/1,hisclass-count,1,2019-12-17,2022-09-25,,table,does not run: aggregation
+queries/migrants-by-hist-region.rq,https://druid.datalegend.net/dataLegend/-/queries/migrants-by-hist-region/2,migrants-by-hist-region,2,2020-01-17,2022-09-25,,geo,does not run: bif prefix

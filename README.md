@@ -19,6 +19,7 @@ One folder per dataset:
 
 | Folder | Dataset on Druid | Queries |
 |---|---|---:|
+| [`admissies-den-haag/`](admissies-den-haag/) | dataLegend/Admissies-DH | 2 |
 | [`admissies-haarlem/`](admissies-haarlem/) | dataLegend/Admissies-Haarlem | 8 |
 | [`amsterdam-dialect/`](amsterdam-dialect/) | rlzijdeman/AmsterdamDialect | 1 |
 | [`atm-clariah-demo/`](atm-clariah-demo/) | ATM-DEMO/ATM-CLARIAH-DEMO | 11 |

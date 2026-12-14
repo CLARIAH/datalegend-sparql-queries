@@ -1,0 +1,28 @@
+#+ summary: hisclass-count
+#+ description: hisclass-count
+#+ endpoint: https://api.druid.datalegend.net/datasets/dataLegend/Admissies-DH/sparql
+#+ tags:
+#+   - druid:dataLegend
+# druid-url: https://druid.datalegend.net/dataLegend/-/queries/hisclass-count/1
+# druid-dataset: dataLegend/Admissies-DH
+# druid-version: 1
+# druid-access: public
+# druid-visualisation: table
+# druid-updated: 2022-09-25T01:00:04.016Z
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+prefix geo: <http://www.opengis.net/ont/geosparql#>
+prefix admissie: <https://iisg.amsterdam/admissiesdh/dimension/>
+prefix hsnvocab: <https://iisg.amsterdam/hsn2013a/vocab/>
+prefix hsn: <https://iisg.amsterdam/hsn2013a/>
+
+ 
+  SELECT ?hisclass (COUNT(?hisclass) as ?total) WHERE {
+
+  ?sub admissie:sex <https://iisg.amsterdam/admissiesdh/code/sex/m> . 
+  ?sub admissie:occupation ?occ .
+  ?sub hsnvocab:occupationalTitle ?occ2 .
+  ?occ2 hsn:hisclass ?hisclass 
+} 
+ORDER BY DESC(?hisclass)
